@@ -161,7 +161,7 @@ h1,h2,h3,h4{font-family:'Lora',serif;line-height:1.2;}
 p{text-align:justify;hyphens:auto;}
 
 /* .section-desc   the single-sentence description under a section heading
-                   ("Meet the experts driving Mauritius' AI strategy...").
+                   ("Meet the experts driving our national AI strategy...").
                    Capped at 600px, so its lines are always short.
    .page-subtitle  centred inside .page-header - the blanket rule above was
                    silently overriding that text-align:center.

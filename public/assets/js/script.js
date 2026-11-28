@@ -25,13 +25,13 @@ const translations = {
     // announcement in pages/ai-lab.php and pages/home.php.
     ailab_launch_flag: "Open since <time datetime=\"2026-08-20\">20 August 2026</time>",
     about_eyebrow: "Who We Are", about_title_prefix: "Driving Mauritius", about_title_suffix: "AI Future", about_mission_quote: "\"Mauritius is committed to becoming a smart, inclusive and future-ready nation - where every citizen benefits from responsible AI.\"",
-    about_body1: "The AI Unit is the dedicated body established under the Ministry of Information Technology, Communication and Innovation (MITCI) to lead Mauritius' artificial intelligence journey. We coordinate AI governance, promote innovation, and ensure that technology serves all Mauritians - fairly and transparently.",
+    about_body1: "The AI Unit is the dedicated body established under the Ministry of Information Technology, Communication and Innovation (MITCI) to lead the artificial intelligence journey of Mauritius. We coordinate AI governance, promote innovation, and ensure that technology serves all Mauritians - fairly and transparently.",
     about_body2: "We are the strategic vehicle for MITCI's <strong>Digital Transformation 2025-2029</strong> blueprint - a bold roadmap to modernise public services and position Mauritius as a leading AI nation in Africa.",
     about_body3: "Whether you are a citizen curious about AI, a business exploring new solutions, or a student building your future - the AI Unit is here for you.",
     diva_title: "Meet DIVA - Digital Interactive Virtual Assistant", diva_desc: "DIVA is a prototype assistant that answers questions based on three key documents: the Digital Transformation Blueprint, the AI Strategy and the FAIR Guidelines. Try asking: “What does FAIR stand for in the AI Framework?”", diva_chat: "Chat with DIVA",
     vision_title: "Our Vision", vision_text: "Position Mauritius as a regional leader in trusted, responsible AI - powering economic transformation, elevating public services, and enhancing the quality of life for every citizen.",
     mission_title: "Our Mission", mission_text: "Drive responsible AI in Mauritius by leading its implementation and governance - ensuring every system is secure, ethical, and transparent, and that AI delivers meaningful impact for citizens and businesses.",
-    objectives_title: "Our Six Objectives", obj1: "Govern Trusted AI", obj2: "Modernize Public Services", obj3: "Grow the AI Ecosystem", obj4: "Build Future-Ready Skills", obj5: "Strengthen Data Infrastructure", obj6: "Elevate Mauritius' Global Standing",
+    objectives_title: "Our Six Objectives", obj1: "Govern Trusted AI", obj2: "Modernize Public Services", obj3: "Grow the AI Ecosystem", obj4: "Build Future-Ready Skills", obj5: "Strengthen Data Infrastructure", obj6: "Elevate the Global Standing of Mauritius",
     framework_eyebrow: "AI Framework", framework_title_prefix: "Six Strategic", framework_title_suffix: "Dimensions", framework_desc: "Our six pillars guide how Mauritius builds, governs, and shares the benefits of artificial intelligence - from the ground up, for everyone.",
     dim1_title: "Digital Infrastructure Maturity", dim1_text: "Building the digital backbone Mauritius needs - high-speed internet, modern data centres, secure cloud platforms, and strong cybersecurity - so AI technologies can thrive and reach every part of the country.",
     dim1_tag1: "Connectivity", dim1_tag2: "Cloud", dim1_tag3: "Cybersecurity", dim1_tag4: "Data Centres",
@@ -64,7 +64,7 @@ const translations = {
     library_eyebrow: "Framework", library_title1: "Framework Library", library_title2: "And AI Playbook", library_desc: "Our core governance documents: strategic blueprint, AI strategy, FAIR guidelines, and the AI Playbook for public sector implementation.",
     library_instructions: "Each document offers Download, View Online and Listen. Press a Listen button to have that document read aloud; press the same button again to pause. The progress bar below it shows how much has played.",
     doc1_title: "BLUEPRINT", doc1_desc: "Digital Transformation Blueprint: 4 strategic pillars and governance framework.", doc1_pages: "54 Pages",
-    doc2_title: "AI STRATEGY", doc2_desc: "Mauritius' first national AI strategy - governance, adoption framework, sectoral applications.", doc2_pages: "74 Pages",
+    doc2_title: "AI STRATEGY", doc2_desc: "The first national AI strategy of Mauritius - governance, adoption framework, sectoral applications.", doc2_pages: "74 Pages",
     doc3_title: "FAIR GUIDELINES", doc3_desc: "Principles-based responsible AI guidelines for Fairness, Accountability, Inclusiveness & Responsibility.", doc3_pages: "38 Pages",
     doc4_title: "AI PLAYBOOK", doc4_desc: "Practical implementation guide for public sector AI projects - from pilot to production.", doc4_pages: "62 Pages",
     doc_download: "Download", doc_view: "View Online",
@@ -73,7 +73,7 @@ const translations = {
     principle2_title: "Accountability", principle2_text: "Explainability is a requirement, not an option. Every model decision must be interpretable, auditable, and traceable by authorised oversight bodies - building the public trust that responsible AI demands.",
     principle3_title: "Inclusiveness & Integrity", principle3_text: "Technology should serve everyone. We design AI tools that are accessible across language, ability, and geography - leaving no community behind, and upholding the highest standards of honesty and transparency in everything we do.",
     principle4_title: "Responsibility", principle4_text: "We act with purpose and accountability. Responsible AI means moving with care - shipping thoughtfully, learning continuously, and always keeping the long-term wellbeing of citizens at the centre of our work.",
-    team_title1: "The People", team_title2: "Behind the Work", team_desc: "Meet the experts driving Mauritius' AI strategy and digital transformation.",
+    team_title1: "The People", team_title2: "Behind the Work", team_desc: "Meet the experts driving our national AI strategy and digital transformation.",
     team_tab1: "Mr. Ramakrishna", team_tab2: "Dr. Mohabeer", team_tab3: "Mr. Ramdhony",
     team_rama_tag: "Alignment & Safety", team_rama_role: "Head - AI Unit", team_rama_quote: "Ramakrishna Mudaliar serves as Head of the AI Unit, where he spearheads the country's people-centric approach to leverage Artificial Intelligence for responsible development and implementation at a national scale. He holds Master's Degrees from the University of Montpellier and the University of Manipal. With more than two decades of experience across both the private technology sector and public service, Ramakrishna brings a well-rounded perspective that bridges innovation with real-world implementation.",
     rama_stat1: "Years Experience", rama_stat2: "Master's Degrees", rama_stat3: "AI Unit Founded",
@@ -103,7 +103,7 @@ const translations = {
     footer_info: "Information", footer_privacy: "Privacy Policy", footer_disclaimer: "Disclaimer", footer_cookie: "Cookie Policy", footer_accessibility: "Accessibility Statement", footer_contact: "Connect with us",
     footer_disclaimer_text: "The Regional AI Marketplace is a facilitation tool. Listing a company or solution does not constitute an official government endorsement, certification, or guarantee of quality by the Ministry of Information Technology, Communication and Innovation or the Government of Mauritius. Users are encouraged to conduct their own due diligence before entering into technical or financial agreements.",
     footer_copyright: "© 2026 Artificial Intelligence Unit, Republic of Mauritius. Developed at the AI Unit, hosted by the Government Online Centre.",
-    diva_online: "Online & ready to help", diva_welcome: "Hello! I'm <strong>DIVA</strong> - the Government of Mauritius' AI assistant. I'm here to help you with questions about our Digital Transformation Blueprint, AI strategy, and government services.<br><br>You can also <strong>speak to me</strong> - press the microphone button below and ask your question out loud.",
+    diva_online: "Online & ready to help", diva_welcome: "Hello! I'm <strong>DIVA</strong> - the AI assistant of the Government of Mauritius. I'm here to help you with questions about our Digital Transformation Blueprint, AI strategy, and government services.<br><br>You can also <strong>speak to me</strong> - press the microphone button below and ask your question out loud.",
     diva_sug1: "What is the Digital Transformation Blueprint?", diva_sug2: "What does FAIR stand for in the AI Framework?", diva_sug3: "How is AI used in Mauritius government services?",
     // Screen-reader-only strings for the chat transcript's live region -
     // see #divaMessages / #divaStatus in includes/diva-widget.php.
@@ -129,7 +129,7 @@ const translations = {
     // Kate's own, shown as (full → simple).
     hero_subtitle_s: "Welcome to the AI Unit. We explain how AI is making public services better for everyone.", // (24 → 19)
     about_mission_quote_s: "\"Mauritius wants to be a smart and fair country, where AI helps every citizen.\"", // (19 → 15)
-    about_body1_s: "The AI Unit leads Mauritius' work on artificial intelligence. We are part of the Ministry of Information Technology, Communication and Innovation. We make sure AI is fair and open for everyone.", // (68 → 27)
+    about_body1_s: "The AI Unit leads the work of Mauritius on artificial intelligence. We are part of the Ministry of Information Technology, Communication and Innovation. We make sure AI is fair and open for everyone.", // (68 → 27)
     about_body2_s: "We carry out the Ministry's <strong>Digital Transformation plan for 2025 to 2029</strong>. The goal is better public services and a strong AI sector.", // (29 → 25)
     about_body3_s: "The AI Unit is here for everyone: citizens, businesses and students.", // (26 → 11)
     vision_text_s: "We want Mauritius to lead the region in safe, trusted AI that improves the economy, public services and daily life.", // (25 → 20)
@@ -173,7 +173,7 @@ const translations = {
     dim6_text_s: "We work with international bodies, African countries and leading technology nations, and bring what we learn back to Mauritius.", // (36 → 21)
     library_desc_s: "Our four main documents: the Blueprint, the AI Strategy, the FAIR Guidelines and the AI Playbook.", // (19 → 17)
     doc1_desc_s: "The national plan for digital government services. Four main areas, and how they are managed.", // (9 → 14)
-    doc2_desc_s: "Mauritius' first national AI plan: how AI is managed, taken up, and used in different sectors.", // (11 → 16)
+    doc2_desc_s: "The first national AI plan of Mauritius: how AI is managed, taken up, and used in different sectors.", // (11 → 16)
     doc3_desc_s: "Guidelines for responsible AI, built on four ideas: fairness, accountability, inclusion and responsibility.", // (13 → 15)
     doc4_desc_s: "A step-by-step guide for AI projects in government, from the first small test to full use.", // (12 → 17)
     principle1_text_s: "AI must treat all citizens equally. We check systems for bias at every stage, so no community is put at a disadvantage.", // (33 → 24)
@@ -1082,7 +1082,7 @@ async function typeDivaMessage(text, source = null) {
 function clearDivaChat() {
   divaHistory.length = 0;
   divaMessages.innerHTML = `
-    <div class="diva-msg bot" id="divaWelcomeMsg" tabindex="-1"><span class="visually-hidden" data-i18n="diva_speaker_bot">DIVA said:</span><span data-i18n="diva_welcome">Hello! I'm <strong>DIVA</strong> - the Government of Mauritius' AI assistant. I'm here to help you with questions about our Digital Transformation Blueprint, AI strategy, and government services.<br><br>You can also <strong>speak to me</strong> - press the microphone button below and ask your question out loud.</span></div>
+    <div class="diva-msg bot" id="divaWelcomeMsg" tabindex="-1"><span class="visually-hidden" data-i18n="diva_speaker_bot">DIVA said:</span><span data-i18n="diva_welcome">Hello! I'm <strong>DIVA</strong> - the AI assistant of the Government of Mauritius. I'm here to help you with questions about our Digital Transformation Blueprint, AI strategy, and government services.<br><br>You can also <strong>speak to me</strong> - press the microphone button below and ask your question out loud.</span></div>
     <div class="diva-suggestions">
       <button class="diva-suggestion-btn" onclick="pickSuggestion(this)" data-i18n="diva_sug1">What is the Digital Transformation Blueprint?</button>
       <button class="diva-suggestion-btn" onclick="pickSuggestion(this)" data-i18n="diva_sug2">What does FAIR stand for in the AI Framework?</button>
