@@ -19,7 +19,7 @@ final class PageController extends Controller
             'isHome' => true,
             // /home and / render the same page; both canonicalise to /.
             'canonicalPath' => '/',
-            'description' => 'The AI Unit leads Mauritius\' artificial intelligence strategy for the Ministry of Information Technology, Communication and Innovation - AI governance, the Digital Transformation Blueprint 2025-2029, public service modernisation and the national AI framework.',
+            'description' => 'The AI Unit leads the artificial intelligence strategy of Mauritius for the Ministry of Information Technology, Communication and Innovation - AI governance, the Digital Transformation Blueprint 2025-2029, public service modernisation and the national AI framework.',
         ]);
     }
 
