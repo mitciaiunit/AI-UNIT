@@ -3,7 +3,7 @@
 The review document is generated from the page text (one table row per line,
 with a grey "Reference" code). The reviewer edits the English, French and
 Kreol columns with Track Changes on. This script reads the returned file as if
-every tracked change were accepted, compares each line with the text it was
+every tracked change were accepted (struck-through text counts as deleted), compares each line with the text it was
 sent with (review-source-strings.json, beside this file), and reports or
 applies the differences.
 
@@ -37,12 +37,22 @@ def bold(run):
     return b is not None and b.get(W + 'val', 'true') not in ('0', 'false')
 
 
+def struck(run):
+    """Reviewers sometimes strike text through instead of deleting it."""
+    rpr = run.find(W + 'rPr')
+    if rpr is None:
+        return False
+    return any(s is not None and s.get(W + 'val', 'true') not in ('0', 'false') for s in (rpr.find(W + 'strike'), rpr.find(W + 'dstrike')))
+
+
 def runs_of(el, out):
-    """(text, bold) pairs in document order, with deleted text left out."""
+    """(text, bold) pairs in document order, with deleted and struck-through text left out."""
     for child in el:
         if child.tag in SKIP:
             continue
         if child.tag == W + 'r':
+            if struck(child):
+                continue
             text = ''.join((t.text or '') if t.tag == W + 't' else ' ' for t in child if t.tag in (W + 't', W + 'tab', W + 'br', W + 'cr'))
             if text:
                 out.append((text, bold(child)))

@@ -14,7 +14,8 @@ $S = $ai4ai['strings'];
 $P = $ai4ai['programs'];
 $G = $ai4ai['groups'];
 $htmlLang = ['en' => 'en', 'fr' => 'fr', 'km' => 'mfe'];
-$langNames = ['en' => ['EN', 'English', 'en'], 'fr' => ['FR', 'Français', 'fr'], 'km' => ['KM', 'Kreol Morisien', 'mfe']];
+// Kreol first: it is the page's default language ($defaultLang).
+$langNames = ['km' => ['KM', 'Kreol Morisien', 'mfe'], 'en' => ['EN', 'English', 'en'], 'fr' => ['FR', 'Français', 'fr']];
 
 $t = static function (string $key, array $vars = []) use ($S, $lang): string {
     $text = ($S[$key][$lang] ?? '') !== '' ? $S[$key][$lang] : ($S[$key]['en'] ?? '');
@@ -44,7 +45,7 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
 };
 ?>
 <main class="ai4ai" id="main-content" tabindex="-1" lang="<?= e($htmlLang[$lang]) ?>"
-      data-lang="<?= e($lang) ?>" data-group="<?= e($group) ?>"
+      data-lang="<?= e($lang) ?>" data-default-lang="<?= e($defaultLang) ?>" data-group="<?= e($group) ?>"
       data-title-suffix="<?= e(' - ' . (string) config('site.full_name')) ?>">
   <section class="ai4ai-intro" aria-labelledby="ai4ai-title">
     <div class="container ai4ai-hero">
@@ -74,8 +75,8 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
         <p class="ai4ai-context" data-t-html="context"><?= $t('context') ?></p>
 
         <form class="ai4ai-picker" action="<?= e(url('ai4ai')) ?>#ai4ai-courses" method="get">
-          <?php if ($lang !== 'en'): ?><input type="hidden" name="lang" value="<?= e($lang) ?>"><?php endif; ?>
-          <label for="ai4ai-for"><span data-t="label"><?= e($t('label')) ?></span> <span class="ai4ai-optional" data-t="optional"><?= e($t('optional')) ?></span></label>
+          <?php if ($lang !== $defaultLang): ?><input type="hidden" name="lang" value="<?= e($lang) ?>"><?php endif; ?>
+          <label for="ai4ai-for"><span data-t="label"><?= e($t('label')) ?></span></label>
           <div class="ai4ai-picker-row">
             <select id="ai4ai-for" name="for">
               <option value=""><?= e($t('everyone')) ?></option>
@@ -97,7 +98,7 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
         <h2 class="ai4ai-section-title" id="ai4ai-courses-title" tabindex="-1"><?= e($group !== '' ? $t('title_for', ['who' => $who]) : $t('title_all')) ?></h2>
         <p class="ai4ai-section-intro" data-t="intro"><?= e($t('intro')) ?></p>
         <p class="ai4ai-status" id="ai4ai-status" role="status" aria-live="polite"><?= e($group !== '' ? $t('status_for', ['who' => $who]) : $t('status_all')) ?></p>
-        <a class="ai4ai-reset" id="ai4ai-reset" href="<?= e(url('ai4ai') . ($lang !== 'en' ? '?lang=' . $lang : '')) ?>#ai4ai-courses" data-t="reset"<?= $group === '' ? ' hidden' : '' ?>><?= e($t('reset')) ?></a>
+        <a class="ai4ai-reset" id="ai4ai-reset" href="<?= e(url('ai4ai') . ($lang !== $defaultLang ? '?lang=' . $lang : '')) ?>#ai4ai-courses" data-t="reset"<?= $group === '' ? ' hidden' : '' ?>><?= e($t('reset')) ?></a>
         <p class="ai4ai-signin">
           <img src="<?= e(asset('images/ai4ai/infosys.svg')) ?>" alt="Infosys Springboard" width="92" height="30">
           <span><span data-t="signin"><?= e($t('signin')) ?></span>

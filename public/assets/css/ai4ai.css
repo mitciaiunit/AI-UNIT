@@ -112,10 +112,9 @@
 .ai4ai-context { margin-top: 1.25rem; font-size: 1.075rem; color: #d3ddf0; max-width: 40ch; }
 .ai4ai-context strong { color: #fff; font-weight: 600; }
 
-/* The group picker: a native select, labelled, optional, and it works without JavaScript. */
+/* The group picker: a native select, labelled, and it works without JavaScript. */
 .ai4ai-picker { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
 .ai4ai-picker label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .6rem; }
-.ai4ai-optional { font-weight: 400; color: #b9c6de; }
 .ai4ai-picker-row { display: flex; gap: .6rem; flex-wrap: wrap; }
 .ai4ai-picker select {
   flex: 1 1 19rem; min-width: 0; min-height: 56px;
@@ -142,7 +141,6 @@
 .ai4ai-intro.is-light { background: #eef2fb; color: #0d1b3e; }
 .ai4ai-intro.is-light .ai4ai-context { color: #33415f; }
 .ai4ai-intro.is-light .ai4ai-context strong { color: #0d1b3e; }
-.ai4ai-intro.is-light .ai4ai-optional,
 .ai4ai-intro.is-light .ai4ai-hint { color: #56627c; }
 .ai4ai-intro.is-light .ai4ai-picker select { border-color: #7a879d; }
 .ai4ai-intro.is-light .ai4ai-picker select:hover { border-color: #0d1b3e; }

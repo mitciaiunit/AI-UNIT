@@ -30,7 +30,9 @@
   };
   const param = (name) => { try { return new URLSearchParams(location.search).get(name); } catch (error) { return null; } };
 
-  let lang = main.dataset.lang || 'en';
+  // Kreol unless the page says otherwise (pages/ai4ai-content.json, default_language).
+  const DEFAULT = main.dataset.defaultLang || C.default_language || 'km';
+  let lang = main.dataset.lang || DEFAULT;
   let group = main.dataset.group || '';
 
   const pick = (text) => (text && text[lang]) || (text && text.en) || '';
@@ -101,19 +103,19 @@
   function writeAddress() {
     try {
       const url = new URL(location.href);
-      if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+      if (lang === DEFAULT) url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
       if (group) url.searchParams.set('for', group); else url.searchParams.delete('for');
       history.replaceState(null, '', url);
     } catch (error) { /* address not updated; the page still switches */ }
     const base = reset.getAttribute('href').split(/[?#]/)[0];
-    reset.setAttribute('href', base + (lang === 'en' ? '' : '?lang=' + lang) + '#ai4ai-courses');
+    reset.setAttribute('href', base + (lang === DEFAULT ? '' : '?lang=' + lang) + '#ai4ai-courses');
     const hidden = form.querySelector('input[name="lang"]');
     if (hidden) hidden.remove();
-    if (lang !== 'en') form.insertAdjacentHTML('afterbegin', '<input type="hidden" name="lang" value="' + esc(lang) + '">');
+    if (lang !== DEFAULT) form.insertAdjacentHTML('afterbegin', '<input type="hidden" name="lang" value="' + esc(lang) + '">');
   }
 
   function setLang(next, save) {
-    lang = LANGS.includes(next) ? next : 'en';
+    lang = LANGS.includes(next) ? next : DEFAULT;
     if (save) store.set(lang);
     renderText();
     renderList();

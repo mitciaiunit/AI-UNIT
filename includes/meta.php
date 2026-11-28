@@ -14,7 +14,10 @@
  *   $description    one sentence describing THIS page - required for a public
  *                   page; a shared fallback is a wasted search result
  *   $canonicalPath  route path this page should be indexed as, when it differs
- *                   from the requested one (/home canonicalises to /)
+ *                   from the requested one (/home canonicalises to /); it may
+ *                   carry a query string when that selects a language
+ *   $alternates     hreflang => absolute URL, for a page published in several
+ *                   languages (AI4AI); every version lists the same set
  *   $ogType         "website" (default) or "article"
  *   $ogImage        asset path for a page-specific card; defaults to the
  *                   site's own social image
@@ -54,6 +57,9 @@ $ogImageSize = @getimagesize($ogImageFile);
 <meta name="description" content="<?= e($description) ?>">
 <?php endif; ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
+<?php foreach (($alternates ?? []) as $hreflang => $href): ?>
+<link rel="alternate" hreflang="<?= e((string) $hreflang) ?>" href="<?= e($href) ?>">
+<?php endforeach; ?>
 <meta property="og:site_name" content="<?= e((string) config('site.name')) ?>">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="<?= e($ogType) ?>">

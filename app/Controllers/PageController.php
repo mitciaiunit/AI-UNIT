@@ -81,9 +81,11 @@ final class PageController extends Controller
             JSON_THROW_ON_ERROR
         );
 
-        $lang = (string) ($_GET['lang'] ?? 'en');
+        // Kreol by default; English and French are one click (or ?lang=) away.
+        $default = $content['default_language'];
+        $lang = (string) ($_GET['lang'] ?? $default);
         if (!in_array($lang, $content['languages'], true)) {
-            $lang = 'en';
+            $lang = $default;
         }
 
         $group = (string) ($_GET['for'] ?? '');
@@ -91,10 +93,26 @@ final class PageController extends Controller
             $group = '';
         }
 
+        // Each language is its own indexable address: /ai4ai for Kreol and
+        // ?lang=en / ?lang=fr for the others, linked to each other by hreflang.
+        // Google accepts only ISO 639-1 codes in hreflang, and Kreol Morisien
+        // has none (its code, mfe, is ISO 639-3), so the Kreol page is the
+        // x-default rather than an hreflang of its own.
+        $path = static fn (string $code): string => 'ai4ai' . ($code === $default ? '' : '?lang=' . $code);
+        $alternates = ['x-default' => canonical_url($path($default))];
+        foreach ($content['languages'] as $code) {
+            if ($code !== $default) {
+                $alternates[$code] = canonical_url($path($code));
+            }
+        }
+
         $this->view('ai4ai', [
-            // A shared French or Kreol link shows its own title and summary.
+            // A shared French or English link shows its own title and summary.
             'title' => $content['strings']['doc_title'][$lang] ?: $content['strings']['doc_title']['en'],
             'description' => $content['strings']['meta_description'][$lang] ?: $content['strings']['meta_description']['en'],
+            'canonicalPath' => $path($lang),
+            'alternates' => $alternates,
+            'defaultLang' => $default,
             'navCurrent' => 'ai4ai',
             'ogImage' => 'images/ai4ai/ai4ai-og.jpg',
             'ogImageAlt' => 'AI4AI, written in coloured cubes',
