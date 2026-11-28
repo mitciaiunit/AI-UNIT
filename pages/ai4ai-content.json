@@ -33,7 +33,7 @@
       "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014664171982290944954/overview",
       "blurb": {
         "en": "New to AI? Learn what it is, how it works and how to use it wisely.",
-        "fr": "Vous débutez en IA ? Découvrez son fonctionnement et apprenez comment l’utiliser à bon escient",
+        "fr": "Vous débutez en IA ? Découvrez son fonctionnement et apprenez comment l’utiliser à bon escient.",
         "km": "Ou pe fek dekouver IA? Aprann ki li ete, kouma li marse ek kouma pou servi li dan enn fason responsab."
       }
     },
@@ -62,8 +62,8 @@
       "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_0146642823464468481071/overview",
       "blurb": {
         "en": "Work smarter with AI. Protect information, verify results and remain accountable for your work.",
-        "fr": "Utilisez l’IA de manière responsable au travail : protégez les informations, vérifiez les résultats et assumez la responsabilité de vos décision",
-        "km": "Servi AI dan enn fason responsab dan ou travay : protez bann linformasion, verifie bann rezilta ek asim responsabilite pou ou bann desizion."
+        "fr": "Utilisez l’IA de manière responsable au travail : protégez les informations, vérifiez les résultats et assumez la responsabilité de vos décisions.",
+        "km": "Servi IA dan enn fason responsab dan ou travay: protez bann linformasion, verifie bann rezilta ek asim responsabilite pou ou bann desizion."
       }
     },
     "learning": {
@@ -345,7 +345,7 @@
     "doc_title": {
       "en": "AI4AI: AI for everyone. Your journey starts here.",
       "fr": "AI4AI : Apprenez l'IA. Trouvez par où commencer.",
-      "km": "AI4AI: Aprann AI. Dekouver par ki ou kapav koumanse."
+      "km": "AI4AI: Aprann IA. Dekouver par ki ou kapav koumanse."
     },
     "skip": {
       "en": "Skip to main content",
@@ -399,8 +399,8 @@
     },
     "lead": {
       "en": "Building AI Native Nation. AI for everyone. Your journey starts here.",
-      "fr": "Ensemble, bâtissons une nation à l’ère de l’IA . L’IA pour tous. Tout commence ici.",
-      "km": "Fer IA vinn enn lafors pou tou Morisien IA pou tou dimounn. Ou parkour koumanse isi."
+      "fr": "Ensemble, bâtissons une nation à l’ère de l’IA. L’IA pour tous. Tout commence ici.",
+      "km": "Fer IA vinn enn lafors pou tou Morisien. IA pou tou dimounn. Ou parkour koumanse isi."
     },
     "context": {
       "en": "<strong>AI for All and Inclusion</strong> is the national AI programme of Mauritius. Discover free courses to build your AI skills, whatever your age or background.",
@@ -474,7 +474,7 @@
     },
     "g_start": {
       "en": "Take your first step",
-      "fr": "Commencez dès aujourd’hu",
+      "fr": "Commencez dès aujourd’hui",
       "km": "Ou laventir kumans isi"
     },
     "g_for": {
@@ -559,8 +559,8 @@
     },
     "fair": {
       "en": "<strong>Learn AI. Use it responsibly.</strong> Every pathway follows the Mauritius FAIR Guidelines: Fairness, Accountability, Inclusiveness and Integrity, and Responsibility.",
-      "fr": "<strong>Apprenez à utiliser l’IA de manière responsable. Chaque parcours suit les FAIR Guidelines de Maurice : Fairness, Accountability, Inclusiveness and Integrity, Responsibility (équité, redevabilité, inclusion et intégrité, responsabilité).</strong>",
-      "km": "<strong>Aprann servi IA dan enn fason responsab. Sak parkour swiv bann FAIR Guidelines Moris: Fairness, Accountability, Inclusiveness and Integrity, Responsibility (lekite, redevabilite, linklizion ek lintegrite, responsabilite).</strong>"
+      "fr": "<strong>Apprenez à utiliser l’IA de manière responsable.</strong> Chaque parcours suit les FAIR Guidelines de Maurice : Fairness, Accountability, Inclusiveness and Integrity, Responsibility (équité, redevabilité, inclusion et intégrité, responsabilité).",
+      "km": "<strong>Aprann servi IA dan enn fason responsab.</strong> Sak parkour swiv bann FAIR Guidelines Moris: Fairness, Accountability, Inclusiveness and Integrity, Responsibility (lekite, redevabilite, linklizion ek lintegrite, responsabilite)."
     },
     "fair_link": {
       "en": "Explore the FAIR Guidelines",
