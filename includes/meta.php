@@ -18,6 +18,7 @@
  *   $ogType         "website" (default) or "article"
  *   $ogImage        asset path for a page-specific card; defaults to the
  *                   site's own social image
+ *   $ogImageAlt     description of $ogImage, when a page sets its own card
  *   $noindex        true for anything that must stay out of search results
  */
 
@@ -67,4 +68,4 @@ $ogImageSize = @getimagesize($ogImageFile);
 <meta property="og:image:height" content="<?= e((string) $ogImageSize[1]) ?>">
 <meta property="og:image:type" content="<?= e($ogImageSize['mime']) ?>">
 <?php endif; ?>
-<meta property="og:image:alt" content="AI Unit - Ministry of Information Technology, Communication and Innovation, Republic of Mauritius">
+<meta property="og:image:alt" content="<?= e($ogImageAlt ?? 'AI Unit - Ministry of Information Technology, Communication and Innovation, Republic of Mauritius') ?>">

@@ -1,0 +1,666 @@
+[
+ {
+  "ref": "str:book",
+  "en": "Book a lab",
+  "fr": "Réserver le labo",
+  "km": "Reserv lab la",
+  "note": "Button. Keep it short.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:light",
+  "en": "Light background",
+  "fr": "Fond clair",
+  "km": "Fon kler",
+  "note": "Button that switches the top of the page to a light background.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:nav_action",
+  "en": "AI in Action",
+  "fr": "L'IA en action",
+  "km": "IA an aksion",
+  "note": "Menu link. Keep it short.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:nav_framework",
+  "en": "AI Framework",
+  "fr": "Cadre de l'IA",
+  "km": "Kad IA",
+  "note": "Menu link. Keep it short.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:nav_highlights",
+  "en": "Highlights",
+  "fr": "Temps forts",
+  "km": "Bann gran moman",
+  "note": "Menu link. Keep it short.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:nav_about",
+  "en": "About Us",
+  "fr": "À propos",
+  "km": "Lor nou",
+  "note": "Menu link. Keep it short.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:nav_contact",
+  "en": "Contact Us",
+  "fr": "Contact",
+  "km": "Kontak",
+  "note": "Menu link. Keep it short.",
+  "section": "Header and menu"
+ },
+ {
+  "ref": "str:lead",
+  "en": "Learn AI. Find your starting point.",
+  "fr": "Apprenez l'IA. Trouvez votre point de départ.",
+  "km": "Aprann IA. Koumanse isi.",
+  "note": "The large headline.",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:context",
+  "en": "<strong>AI for All and Inclusion</strong> is Mauritius' national AI programme. Free courses for every Mauritian, from early learners to national leaders.",
+  "fr": "<strong>AI for All and Inclusion</strong> est le programme national d'IA de Maurice. Des cours gratuits pour tous les Mauriciens, des plus jeunes aux dirigeants du pays.",
+  "km": "<strong>AI for All and Inclusion</strong> se program nasional IA Moris. Bann kour gratis pou tou Morisien, depi bann pli zenn ziska bann dirizan pei.",
+  "note": "The bold words stay bold on the page.",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:label",
+  "en": "I'm learning as",
+  "fr": "J'apprends en tant que",
+  "km": "Mo pe aprann koum",
+  "note": "Shown with the next line: \"I'm learning as (optional)\".",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:optional",
+  "en": "(optional)",
+  "fr": "(facultatif)",
+  "km": "(si ou anvi)",
+  "note": "",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:everyone",
+  "en": "Everyone (show all courses)",
+  "fr": "Tout le monde (tous les cours)",
+  "km": "Tou dimounn (tou bann kour)",
+  "note": "First choice in the dropdown list.",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:show",
+  "en": "Show courses",
+  "fr": "Voir les cours",
+  "km": "Get bann kour",
+  "note": "Button.",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:hint",
+  "en": "Every course stays open to everyone.",
+  "fr": "Chaque cours reste ouvert à tous.",
+  "km": "Tou kour res ouver pou tou dimounn.",
+  "note": "Small line under the dropdown.",
+  "section": "Top of the page"
+ },
+ {
+  "ref": "str:title_all",
+  "en": "AI4AI courses",
+  "fr": "Les cours AI4AI",
+  "km": "Bann kour AI4AI",
+  "note": "Heading.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:intro",
+  "en": "Twelve free pathways on Infosys Springboard. Pick your group above to see the best fit first.",
+  "fr": "Douze parcours gratuits sur Infosys Springboard. Choisissez votre groupe ci-dessus pour voir d'abord ceux qui vous conviennent.",
+  "km": "Douz parkour gratis lor Infosys Springboard. Swazir ou group anler pou trouv sa ki pli bon pou ou anpremie.",
+  "note": "",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:status_all",
+  "en": "Showing all 12 pathways.",
+  "fr": "Les 12 parcours sont affichés.",
+  "km": "Tou 12 parkour afise.",
+  "note": "",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:signin",
+  "en": "Springboard asks you to sign in, or create a free account, before a course opens.",
+  "fr": "Springboard vous demande de vous connecter, ou de créer un compte gratuit, avant d'ouvrir un cours.",
+  "km": "Springboard pou dimann ou konekte, ouswa kree enn kont gratis, avan ki enn kour ouver.",
+  "note": "Next to the Infosys Springboard logo.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:course_lang",
+  "en": "(not shown in English)",
+  "fr": "Pour l'instant, les cours sont en anglais.",
+  "km": "Pou lemoman, bann kour-la an angle.",
+  "note": "Shown only in French and Kreol, next to the sign-in note.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:g_start",
+  "en": "Start here",
+  "fr": "Commencez ici",
+  "km": "Koumans isi",
+  "note": "Heading above the first pathway.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:g_all",
+  "en": "Every AI4AI pathway",
+  "fr": "Tous les parcours AI4AI",
+  "km": "Tou bann parkour AI4AI",
+  "note": "Heading above the other eleven pathways.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:one_course",
+  "en": "1 course",
+  "fr": "1 cours",
+  "km": "1 kour",
+  "note": "On each card, for example \"5h 9m · 4 courses · Free\".",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:n_courses",
+  "en": "{n} courses",
+  "fr": "{n} cours",
+  "km": "{n} kour",
+  "note": "{n} is replaced by the number of courses.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:free",
+  "en": "Free",
+  "fr": "Gratuit",
+  "km": "Gratis",
+  "note": "",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:open_pre",
+  "en": "Open",
+  "fr": "Ouvrir",
+  "km": "Ouver",
+  "note": "Link on each card reads \"Open on Springboard\". Screen readers hear \"Open <pathway name> on Springboard\".",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:open_post",
+  "en": "on Springboard",
+  "fr": "sur Springboard",
+  "km": "lor Springboard",
+  "note": "",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:foundation",
+  "en": "What AI is, how it works and how to use it well. The best first step for anyone.",
+  "fr": "Ce qu'est l'IA, comment elle fonctionne et comment bien l'utiliser. Le meilleur premier pas pour tous.",
+  "km": "Ki IA ete, kouma li marse ek kouma pou servi li bien. Pli bon premie pa pou tou dimounn.",
+  "note": "Pathway: National AI Literacy Foundation.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:everyday",
+  "en": "Use AI with confidence day to day, and spot scams and misinformation.",
+  "fr": "Utiliser l'IA avec confiance au quotidien, et repérer arnaques et fausses informations.",
+  "km": "Servi IA ek konfians sak zour, ek rekonet bann eskrokri ek fos informasion.",
+  "note": "Pathway: AI for Everyday Life.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:workplace",
+  "en": "Use AI well at work: protect information, check outputs, stay accountable.",
+  "fr": "Bien utiliser l'IA au travail : protéger l'information, vérifier les résultats, rester responsable.",
+  "km": "Servi IA bien dan travay: protez informasion, verifie sa ki li donn ou, res responsab.",
+  "note": "Pathway: AI for the Workplace. Kreol: the dictionary also lists \"chek\" for verifie; \"verifie\" was kept as more formal.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:learning",
+  "en": "Use AI for study, creativity and problem-solving, while thinking critically.",
+  "fr": "Utiliser l'IA pour étudier, créer et résoudre des problèmes, avec un esprit critique.",
+  "km": "Servi IA pou etidie, kree ek rezoud problem, san bliye ou lespri kritik.",
+  "note": "Pathway: Learning with AI.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:discovering",
+  "en": "A gentle first look at AI in daily life, ethics and privacy.",
+  "fr": "Une première découverte en douceur de l'IA au quotidien, de l'éthique et de la vie privée.",
+  "km": "Enn premie dekouvert dousman dousman lor IA dan lavi sak zour, letik ek lavi prive.",
+  "note": "Pathway: Discovering AI.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:applied",
+  "en": "Apply AI safely in technical and vocational work.",
+  "fr": "Appliquer l'IA en toute sécurité dans les métiers techniques et professionnels.",
+  "km": "Servi IA san danze dan travay teknik ek profesionel.",
+  "note": "Pathway: Applied AI for Practical Skills.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:research",
+  "en": "Use AI to support research, analysis and writing.",
+  "fr": "Utiliser l'IA pour la recherche, l'analyse et la rédaction.",
+  "km": "Servi IA pou fer resers, analiz ek ekrir.",
+  "note": "Pathway: AI for Research and Knowledge Work.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:assistive",
+  "en": "AI tools for accessibility, inclusion and independence.",
+  "fr": "Des outils d'IA pour l'accessibilité, l'inclusion et l'autonomie.",
+  "km": "Bann zouti IA pou aksesibilite, linklizion ek lotonomi.",
+  "note": "Pathway: Accessible and Assistive AI.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:educators",
+  "en": "How AI can help teachers, trainers and parents support learners.",
+  "fr": "Comment l'IA peut aider enseignants, formateurs et parents à accompagner les apprenants.",
+  "km": "Kouma IA kapav ed ansegnan, formater ek paran pou akonpagn bann aprenan.",
+  "note": "Pathway: Supporting Learning with AI.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:organisations",
+  "en": "Adopt AI ethically, securely and fairly across an organisation.",
+  "fr": "Adopter l'IA de façon éthique, sûre et équitable dans toute une organisation.",
+  "km": "Adopte IA dan enn fason etik, sekirize ek ekitab dan tou enn lorganizasion.",
+  "note": "Pathway: Responsible AI in Organisations.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:governance",
+  "en": "Guide AI strategy, policy and responsible adoption.",
+  "fr": "Orienter la stratégie, les politiques et l'adoption responsable de l'IA.",
+  "km": "Gid stratezi, bann politik ek ladopsion responsab IA.",
+  "note": "Pathway: AI Governance and Leadership.",
+  "section": "Course list"
+ },
+ {
+  "ref": "blurb:technical",
+  "en": "Build and deploy AI solutions with modern tools.",
+  "fr": "Concevoir et déployer des solutions d'IA avec des outils modernes.",
+  "km": "Konstrir ek deplwaye bann solision IA ek bann zouti modern.",
+  "note": "Pathway: AI Development and Technical Practice.",
+  "section": "Course list"
+ },
+ {
+  "ref": "str:title_for",
+  "en": "Courses for {who}",
+  "fr": "Cours pour {who}",
+  "km": "Kour pou {who}",
+  "note": "Heading.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "str:status_for",
+  "en": "Showing {who} first. All 12 pathways are listed.",
+  "fr": "Parcours pour {who} en premier. Les 12 parcours restent affichés.",
+  "km": "Parkour pou {who} anpremie. Tou 12 parkour res lor lalis.",
+  "note": "",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "str:g_for",
+  "en": "Suggested for {who}",
+  "fr": "Suggérés pour {who}",
+  "km": "Sizere pou {who}",
+  "note": "Heading above the suggested pathways.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "str:g_rest",
+  "en": "Every other AI4AI pathway, open to you too",
+  "fr": "Tous les autres parcours AI4AI, ouverts à vous aussi",
+  "km": "Tou lezot parkour AI4AI, ouver pou ou osi",
+  "note": "Heading above the remaining pathways.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "str:reset",
+  "en": "Show all courses",
+  "fr": "Voir tous les cours",
+  "km": "Get tou bann kour",
+  "note": "Button that clears the chosen group.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:pre-primary",
+  "en": "Pre-primary",
+  "fr": "Préprimaire",
+  "km": "Pre-primer",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:pre-primary",
+  "en": "pre-primary learners",
+  "fr": "le préprimaire",
+  "km": "pre-primer",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:primary",
+  "en": "Primary",
+  "fr": "Primaire",
+  "km": "Primer",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:primary",
+  "en": "primary learners",
+  "fr": "le primaire",
+  "km": "primer",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:secondary",
+  "en": "Secondary",
+  "fr": "Secondaire",
+  "km": "Segonder",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:secondary",
+  "en": "secondary students",
+  "fr": "le secondaire",
+  "km": "segonder",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:tvet",
+  "en": "TVET",
+  "fr": "Formation technique (TVET)",
+  "km": "Formasion teknik (TVET)",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:tvet",
+  "en": "TVET learners",
+  "fr": "la formation technique et professionnelle",
+  "km": "formasion teknik ek profesionel",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:tertiary",
+  "en": "Tertiary education",
+  "fr": "Enseignement supérieur",
+  "km": "Ledikasion tersier",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:tertiary",
+  "en": "tertiary students",
+  "fr": "l'enseignement supérieur",
+  "km": "ledikasion tersier",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:sen",
+  "en": "Special educational needs",
+  "fr": "Besoins éducatifs particuliers",
+  "km": "Bezwin edikatif spesial",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:sen",
+  "en": "learners with special educational needs",
+  "fr": "les besoins éducatifs particuliers",
+  "km": "bezwin edikatif spesial",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:working-adults",
+  "en": "Working adults",
+  "fr": "Adultes en activité",
+  "km": "Adilt ki pe travay",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:working-adults",
+  "en": "working adults",
+  "fr": "les adultes en activité",
+  "km": "adilt ki pe travay",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:non-working-adults",
+  "en": "Non-working adults",
+  "fr": "Adultes hors du travail",
+  "km": "Adilt ki pa pe travay",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:non-working-adults",
+  "en": "non-working adults",
+  "fr": "les adultes sans activité professionnelle",
+  "km": "adilt ki pa pe travay",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-label:policy-makers",
+  "en": "Policy-makers and leaders",
+  "fr": "Décideurs et dirigeants",
+  "km": "Desider ek dirizan",
+  "note": "Choice in the dropdown list.",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "group-who:policy-makers",
+  "en": "policy-makers and leaders",
+  "fr": "les décideurs et dirigeants",
+  "km": "desider ek dirizan",
+  "note": "Used inside sentences such as \"Courses for {who}\".",
+  "section": "Course list after choosing a group"
+ },
+ {
+  "ref": "str:more_title",
+  "en": "More AI courses",
+  "fr": "Autres cours d'IA",
+  "km": "Lezot kour IA",
+  "note": "Heading.",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:more_intro",
+  "en": "From partners, outside the AI4AI pathways. Each course runs on the provider's own website.",
+  "fr": "Proposés par nos partenaires, en dehors des parcours AI4AI. Chaque cours se suit sur le site du partenaire.",
+  "km": "Bann partner ki ofer zot, an deor bann parkour AI4AI. Sak kour fer lor sit internet partner-la.",
+  "note": "",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:aws_blurb",
+  "en": "A free, 7-hour self-paced course on generative AI, prompting and Amazon PartyRock, offered by my.t.",
+  "fr": "Un cours gratuit de 7 heures, à votre rythme, sur l'IA générative, le prompting et Amazon PartyRock, proposé par my.t.",
+  "km": "Enn kour gratis 7 erdtan, ou swiv li dapre ou prop rit, lor IA zeneratif, prompting ek Amazon PartyRock, ofer par my.t.",
+  "note": "Course: AI Foundations on AWS (name stays in English).",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:aws_link",
+  "en": "View course on my.t",
+  "fr": "Voir le cours sur my.t",
+  "km": "Get kour-la lor my.t",
+  "note": "Link.",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:soon_tag",
+  "en": "Coming soon",
+  "fr": "Bientôt",
+  "km": "Byento",
+  "note": "Small label. Kreol: \"byento\" is not in the Diizz word list; please confirm the spelling.",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:soon_title",
+  "en": "More platforms coming soon",
+  "fr": "D'autres plateformes bientôt",
+  "km": "Lezot platform pe vini byento",
+  "note": "Kreol: please confirm \"byento\".",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:soon_text",
+  "en": "New AI4AI partners will be announced here.",
+  "fr": "Les nouveaux partenaires AI4AI seront annoncés ici.",
+  "km": "Nou pou anons bann nouvo partner AI4AI isi.",
+  "note": "",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:fair",
+  "en": "<strong>Learn AI. Use it responsibly.</strong> Every pathway follows the Mauritius FAIR Guidelines: Fairness, Accountability, Inclusiveness and Integrity, and Responsibility.",
+  "fr": "<strong>Apprenez l'IA. Utilisez-la de façon responsable.</strong> Chaque parcours suit les FAIR Guidelines de Maurice : Fairness, Accountability, Inclusiveness and Integrity, Responsibility (équité, redevabilité, inclusion et intégrité, responsabilité).",
+  "km": "<strong>Aprann IA. Servi li ek responsabilite.</strong> Sak parkour swiv bann FAIR Guidelines Moris: Fairness, Accountability, Inclusiveness and Integrity, Responsibility (lekite, redevabilite, linklizion ek lintegrite, responsabilite).",
+  "note": "The bold words stay bold. The four FAIR principles stay in English as the official names, followed by the translation in brackets.",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:fair_link",
+  "en": "Read the FAIR Guidelines",
+  "fr": "Lire les FAIR Guidelines",
+  "km": "Lir bann FAIR Guidelines",
+  "note": "Link.",
+  "section": "More AI courses and responsible use"
+ },
+ {
+  "ref": "str:diva_note",
+  "en": "DIVA, the AI Unit's assistant, opens here on the live site.",
+  "fr": "DIVA, l'assistant virtuel de l'AI Unit, s'ouvre ici sur le site officiel.",
+  "km": "DIVA, asistan virtiel AI Unit, ouver isi lor sit ofisiel.",
+  "note": "Appears when the DIVA button is pressed.",
+  "section": "Footer and DIVA"
+ },
+ {
+  "ref": "str:diva_label",
+  "en": "Ask DIVA, the AI Unit assistant",
+  "fr": "Demander à DIVA, l'assistant virtuel de l'AI Unit",
+  "km": "Demann DIVA, asistan virtiel AI Unit",
+  "note": "Read aloud by screen readers. Not shown on screen.",
+  "section": "Footer and DIVA"
+ },
+ {
+  "ref": "str:docs",
+  "en": "Key documents",
+  "fr": "Documents clés",
+  "km": "Dokiman inportan",
+  "note": "Read aloud by screen readers. Not shown on screen. Names the footer links.",
+  "section": "Footer and DIVA"
+ },
+ {
+  "ref": "str:doc_title",
+  "en": "AI4AI: Learn AI. Find your starting point.",
+  "fr": "AI4AI : Apprenez l'IA. Trouvez votre point de départ.",
+  "km": "AI4AI: Aprann IA. Koumanse isi",
+  "note": "Title in the browser tab and in search results.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "meta:description",
+  "en": "Explore AI training platforms and learn about Mauritius’ AI for All and Inclusion programme.",
+  "fr": "",
+  "km": "",
+  "note": "Summary under the title in search results. New: please write the French and Kreol. About 150 characters.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:h1",
+  "en": "AI4AI: AI for All and Inclusion",
+  "fr": "AI4AI : l'IA pour tous et l'inclusion",
+  "km": "AI4AI: IA pou tou dimounn ek linklizion",
+  "note": "Read aloud by screen readers. Not shown on screen. The main title of the page.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:skip",
+  "en": "Skip to main content",
+  "fr": "Aller au contenu principal",
+  "km": "Al direk lor kontni prinsipal",
+  "note": "First link for keyboard users.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:lang_group",
+  "en": "Language",
+  "fr": "Langue",
+  "km": "Lang",
+  "note": "Read aloud by screen readers. Not shown on screen. Names the EN / FR / KM switch.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:new_tab",
+  "en": "(opens in a new tab)",
+  "fr": "(s'ouvre dans un nouvel onglet)",
+  "km": "(pou ouver dan enn nouvo onglet)",
+  "note": "Read aloud by screen readers. Not shown on screen. Added after links that open a new tab.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:anim_pause",
+  "en": "Pause",
+  "fr": "Pause",
+  "km": "Poz",
+  "note": "Button on the 3D cube.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:anim_play",
+  "en": "Play",
+  "fr": "Lecture",
+  "km": "Zwe",
+  "note": "Button on the 3D cube.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:anim_replay",
+  "en": "Replay",
+  "fr": "Rejouer",
+  "km": "Rezwe",
+  "note": "Button on the 3D cube.",
+  "section": "Text for search engines and screen readers"
+ },
+ {
+  "ref": "str:anim_label",
+  "en": "{action} AI4AI animation",
+  "fr": "{action} : animation AI4AI",
+  "km": "{action} animasion AI4AI",
+  "note": "Read aloud by screen readers. Not shown on screen. {action} is replaced by Pause, Play or Replay.",
+  "section": "Text for search engines and screen readers"
+ }
+]
