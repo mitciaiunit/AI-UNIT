@@ -45,17 +45,19 @@
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   align-items: center; gap: clamp(1.5rem, 4.5vw, 4.5rem);
 }
-.ai4ai-stage {
-  position: relative; isolation: isolate; display: grid; place-items: center;
-  --controls: 3.5rem; width: 100%; aspect-ratio: 5 / 3.4;
+.ai4ai-stage { position: relative; isolation: isolate; width: 100%; }
+/* One 5:3 box holds the poster, the 3D scene and the portal name. The poster
+   is 1200x720 (5:3) and the scene frames the word the same way, so the letters
+   end about 72% of the way down at every width, and the name sits just below. */
+.ai4ai-scene {
+  position: relative; width: 100%; aspect-ratio: 5 / 3;
+  container-type: inline-size;
 }
 .ai4ai .ai4ai-wordmark {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.ai4ai-poster, .ai4ai-canvas {
-  position: absolute; inset: 0 0 var(--controls); width: 100%; height: calc(100% - var(--controls));
-}
+.ai4ai-poster, .ai4ai-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ai4ai-poster { object-fit: contain; }
 .ai4ai-canvas { opacity: 0; }
 .ai4ai-canvas canvas { display: block; width: 100%; height: 100%; }
@@ -64,7 +66,46 @@
 @media (prefers-reduced-motion: no-preference) {
   .ai4ai-poster, .ai4ai-canvas { transition: opacity .6s ease; }
 }
-.ai4ai-stage-controls { position: absolute; right: 0; bottom: 0; display: flex; gap: .5rem; }
+/* Top right, in the empty sky above the word, so it never meets the portal name. */
+.ai4ai-stage-controls { position: absolute; top: 0; right: 0; z-index: 1; display: flex; gap: .5rem; }
+
+/* The portal name: part of the word, not a caption under a picture. It takes
+   the word's width cue from the scene box (cqi), and nine squares in the cube's
+   glazes sit on it like the last row of voxels. */
+.ai4ai-portal {
+  position: absolute; left: 0; right: 0; top: 76.5%;
+  display: flex; flex-direction: column; align-items: center; gap: .55em;
+  font-size: clamp(.9rem, 4.1cqi, 1.4rem); font-weight: 600; line-height: 1.25;
+  letter-spacing: .01em; color: #e9eefb; text-align: center;
+}
+.ai4ai-portal-cubes { display: flex; gap: .2em; }
+.ai4ai-portal-cubes i { width: .5em; height: .5em; border-radius: 2px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18); }
+.ai4ai-portal-cubes i:nth-child(1) { background: #d9502f; }
+.ai4ai-portal-cubes i:nth-child(2) { background: #e29a1f; }
+.ai4ai-portal-cubes i:nth-child(3) { background: #b8875f; }
+.ai4ai-portal-cubes i:nth-child(4) { background: #6f9a35; }
+.ai4ai-portal-cubes i:nth-child(5) { background: #16857f; }
+.ai4ai-portal-cubes i:nth-child(6) { background: #2f6fc4; }
+.ai4ai-portal-cubes i:nth-child(7) { background: #1d3480; }
+.ai4ai-portal-cubes i:nth-child(8) { background: #7a46a6; }
+.ai4ai-portal-cubes i:nth-child(9) { background: #c23d78; }
+.ai4ai-portal-name { text-wrap: balance; }
+/* While the 3D scene plays, the name waits for the letters to land, then the
+   squares click into place left to right and the name rises in. Without the
+   scene (no WebGL, reduced motion, "stop animations") it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .ai4ai-portal-name, .ai4ai-portal-cubes i {
+    transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+  }
+  .ai4ai-portal-cubes i:nth-child(n) { transition-delay: calc(var(--i, 0) * 45ms); }
+  .ai4ai-portal-cubes i:nth-child(2) { --i: 1; } .ai4ai-portal-cubes i:nth-child(3) { --i: 2; }
+  .ai4ai-portal-cubes i:nth-child(4) { --i: 3; } .ai4ai-portal-cubes i:nth-child(5) { --i: 4; }
+  .ai4ai-portal-cubes i:nth-child(6) { --i: 5; } .ai4ai-portal-cubes i:nth-child(7) { --i: 6; }
+  .ai4ai-portal-cubes i:nth-child(8) { --i: 7; } .ai4ai-portal-cubes i:nth-child(9) { --i: 8; }
+  .ai4ai-portal-name { transition-delay: .35s; }
+  .ai4ai-stage.is-live:not(.is-formed) .ai4ai-portal-cubes i { opacity: 0; transform: translateY(-.6em) scale(.6); transition-delay: 0s; }
+  .ai4ai-stage.is-live:not(.is-formed) .ai4ai-portal-name { opacity: 0; transform: translateY(.4em); transition-delay: 0s; }
+}
 .ai4ai-motion-toggle {
   min-width: 44px; min-height: 44px; padding: .35rem .9rem; border-radius: 999px;
   border: 1px solid #afc8db; background: #101d31; color: #fff;
@@ -151,6 +192,7 @@
 .ai4ai-intro.is-light .ai4ai-picker button { background: #0d1b3e; color: #fff; }
 .ai4ai-intro.is-light .ai4ai-picker button:hover { background: #1c2c55; }
 .ai4ai-intro.is-light :focus-visible { outline-color: #1a3a8f; }
+.ai4ai-intro.is-light .ai4ai-portal { color: #0d1b3e; }
 .ai4ai-intro.is-light .ai4ai-motion-toggle { background: #fff; color: #0d1b3e; border-color: #7a879d; }
 .ai4ai-intro.is-light .ai4ai-lang,
 .ai4ai-intro.is-light .ai4ai-theme-toggle { border-color: #7a879d; }
@@ -164,8 +206,7 @@
 
 @media (max-width: 820px) {
   .ai4ai-hero { grid-template-columns: minmax(0, 1fr); }
-  .ai4ai-stage { aspect-ratio: auto; height: clamp(11.5rem, 52vw, 20rem); --controls: 0px; }
-  .ai4ai-stage-controls { bottom: -.25rem; }
+  .ai4ai-scene { width: min(100%, 34rem); margin-inline: auto; }
   .ai4ai-intro { padding-block: 1.5rem 3rem; }
   .ai4ai-hero-copy { max-width: none; }
 }

@@ -290,6 +290,8 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
     if (running() && !rested()) time = Math.min(T.rest, time + dt);
     draw(time, dt);
     render();
+    // The portal name under the word fades in once the letters have landed (ai4ai.css).
+    stage.classList.toggle('is-formed', time >= T.form + 1.2);
     if ((running() && !rested()) || rippling) frame = requestAnimationFrame(loop);
     else updateButton();
   }
@@ -334,7 +336,7 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
 
   stage.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || motionDisabled() || userPaused) return;
-    const box = stage.getBoundingClientRect();
+    const box = holder.getBoundingClientRect();
     pointer.ndc.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
     pointer.x = rested() ? 0 : pointer.ndc.x;
     pointer.active = true;

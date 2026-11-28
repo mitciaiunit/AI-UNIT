@@ -13,7 +13,8 @@ applies the differences.
 Bold text becomes <strong> only in the two lines that allow markup (context,
 fair); everywhere else it is plain text. Lines whose {placeholders} no longer
 match the English are reported and NOT applied, because the page fills those in.
-Word comments and the Notes column are listed for a person to read.
+Word comments, the Notes column and anything typed outside the tables (for
+example a note under a screenshot) are listed for a person to read.
 """
 import html
 import json
@@ -144,13 +145,37 @@ def main():
         if note != (source[ref]['note'] or '').strip():
             notes.append({'ref': ref, 'note': note})
 
+    # Notes typed anywhere else (under a screenshot, on the cover page) are
+    # tracked insertions outside the tables. They are instructions for a
+    # person, so they are listed, never applied.
+    parent = {c: p for p in root.iter() for c in p}
+    def in_table(el):
+        while el in parent:
+            el = parent[el]
+            if el.tag == W + 'tbl':
+                return True
+        return False
+    outside = {}
+    for ins in root.iter(W + 'ins'):
+        if in_table(ins):
+            continue
+        p = ins
+        while p in parent and p.tag != W + 'p':
+            p = parent[p]
+        text = ''.join(t.text or '' for t in ins.iter(W + 't'))
+        if text.strip():
+            outside[p] = outside.get(p, '') + text
+    added = [re.sub(r'\s+', ' ', t).strip() for t in outside.values()]
+
     comments = []
     if 'word/comments.xml' in z.namelist():
         for c in ET.fromstring(z.read('word/comments.xml')).iter(W + 'comment'):
             comments.append(f"{c.get(W + 'author')}: " + ' '.join((t.text or '') for t in c.iter(W + 't')))
 
     missing = sorted(set(source) - found)
-    print(f'Rows read: {len(found)} of {len(source)}. Changes: {len(changes)}. Held back: {len(held)}. Notes: {len(notes)}. Comments: {len(comments)}.')
+    print(f'Rows read: {len(found)} of {len(source)}. Changes: {len(changes)}. Held back: {len(held)}. Notes: {len(notes)}. Comments: {len(comments)}. Added outside the tables: {len(added)}.')
+    for a in added:
+        print(f'\nADDED OUTSIDE THE TABLES (read and act on it by hand): {a}')
     for label, items in (('MISSING ROWS (reference edited or row deleted)', missing), ('UNRECOGNISED REFERENCES', unknown)):
         if items:
             print(f'\n{label}: ' + ', '.join(items))

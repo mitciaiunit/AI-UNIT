@@ -51,12 +51,18 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
     <div class="container ai4ai-hero">
       <div class="ai4ai-stage">
         <h1 class="ai4ai-wordmark" id="ai4ai-title" data-t="h1"><?= e($t('h1')) ?></h1>
-        <?php /* Finished frame of the cube animation: shown until the 3D scene draws, and kept if it cannot. */ ?>
-        <img class="ai4ai-poster" src="<?= e(asset('images/ai4ai/ai4ai-cube.webp')) ?>"
-             width="1200" height="720" alt="" role="presentation" fetchpriority="high">
-        <div class="ai4ai-canvas" aria-hidden="true"></div>
-        <div class="ai4ai-stage-controls">
-          <button class="ai4ai-motion-toggle" type="button" aria-label="Pause AI4AI animation" hidden>Pause</button>
+        <div class="ai4ai-scene">
+          <?php /* Finished frame of the cube animation: shown until the 3D scene draws, and kept if it cannot. */ ?>
+          <img class="ai4ai-poster" src="<?= e(asset('images/ai4ai/ai4ai-cube.webp')) ?>"
+               width="1200" height="720" alt="" role="presentation" fetchpriority="high">
+          <div class="ai4ai-canvas" aria-hidden="true"></div>
+          <?php /* Sits under the word, inside the same 5:3 box as the poster and the 3D scene, so it lines up
+                   with the letters at every width. The nine squares are the cube's nine glazes, one per
+                   learner group. The portal keeps its English name in every language (fr/km fall back). */ ?>
+          <p class="ai4ai-portal" lang="en"><span class="ai4ai-portal-cubes" aria-hidden="true"><?= str_repeat('<i></i>', 9) ?></span><span class="ai4ai-portal-name"><?= e($t('portal')) ?></span></p>
+          <div class="ai4ai-stage-controls">
+            <button class="ai4ai-motion-toggle" type="button" aria-label="Pause AI4AI animation" hidden>Pause</button>
+          </div>
         </div>
       </div>
 
