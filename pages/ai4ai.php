@@ -1,163 +1,164 @@
 <?php
 /*
- * Infosys Springboard is MITCI's flagship platform, so it leads twice: as the
- * "Start here" panel in the hero and as the first card in the list.
- * Its URL is written once here so the panel and the card cannot drift apart.
+ * AI4AI course finder. Everything shown here comes from pages/ai4ai-content.json
+ * (passed in as $ai4ai), in the language $lang, with the learner group $group
+ * applied. assets/js/ai4ai.js re-renders the same parts in place when the
+ * visitor switches language or group, so the markup hooks below (data-t,
+ * data-t-html, data-t-aria and the ids) must stay in step with that file.
+ *
+ * Only the strings "context" and "fair" carry markup (<strong>). They come from
+ * our own JSON, never from a visitor, and are printed as HTML; every other
+ * string is escaped.
  */
-$springboardUrl = 'https://infyspringboard.eu.onwingspan.com/web/en/';
+$S = $ai4ai['strings'];
+$P = $ai4ai['programs'];
+$G = $ai4ai['groups'];
+$htmlLang = ['en' => 'en', 'fr' => 'fr', 'km' => 'mfe'];
+// Kreol first: it is the page's default language ($defaultLang).
+$langNames = ['km' => ['KM', 'Kreol Morisien', 'mfe'], 'en' => ['EN', 'English', 'en'], 'fr' => ['FR', 'Français', 'fr']];
 
-/*
- * 'launch' => 'soon' renders a card as a blurred "Launching soon" teaser.
- * The teaser prints none of the provider's details (name, logo, text or link),
- * so nothing about the partner can be read from the page source before launch.
- * To unveil it, delete the 'launch' line.
- */
-$providers = [
-    [
-        'name' => 'Infosys Springboard',
-        'topic' => 'Build digital confidence',
-        'description' => 'Free digital learning from Infosys, including AI and other technology topics.',
-        'url' => $springboardUrl,
-        'action' => 'Open Infosys Springboard',
-        'accent' => 'infosys',
-        'logo' => 'infosys.svg',
-    ],
-    [
-        'name' => 'AI Foundations on AWS',
-        'topic' => 'Build with AI',
-        'description' => 'A free, 7-hour self-paced course on generative AI, prompting and Amazon PartyRock, offered by my.t.',
-        'url' => 'https://learninghub.myt.mu/courses/ai-foundations-ai-foundational-10',
-        'action' => 'View course on my.t',
-        'accent' => 'aws',
-        'logo' => 'aws.png',
-    ],
-    [
-        'launch' => 'soon',
-        'name' => 'Google AI Essentials',
-        'topic' => 'Use AI at work',
-        'description' => 'Practise writing prompts, using generative AI for everyday tasks and checking its output. Google offers this beginner course through Coursera. Check the course page for pricing.',
-        'url' => 'https://www.coursera.org/google-certificates/ai-essentials-google',
-        'action' => 'View Google AI Essentials',
-        'accent' => 'google',
-        'logo' => 'google.png',
-    ],
-];
+$t = static function (string $key, array $vars = []) use ($S, $lang): string {
+    $text = ($S[$key][$lang] ?? '') !== '' ? $S[$key][$lang] : ($S[$key]['en'] ?? '');
+    foreach ($vars as $name => $value) {
+        $text = str_replace('{' . $name . '}', $value, $text);
+    }
+    return $text;
+};
+$pick = static fn (array $text): string => ($text[$lang] ?? '') !== '' ? $text[$lang] : $text['en'];
 
-$segments = [
-    ['Pre-primary', 'Build curiosity and safe digital habits through stories, play and guided activities.', 'M3 4h13v10H8l-5 4V4m13 4h5v10l-3-3h-2M6 8h1m2 0h1m2 0h1'],
-    ['Primary', 'Recognise AI in everyday tools and start talking about fairness and safe use.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-4 11v-2a4 4 0 0 1 8 0v2'],
-    ['Secondary', 'Explore AI through creative projects, coding and discussion about its role in society.', 'M4 6h16v14H4zM8 3v6m8-6v6M4 10h16m-12 4h1m3 0h1m3 0h1m-8 3h1m3 0h1m3 0h1'],
-    ['Technical and vocational education (TVET)', 'Apply AI to practical tasks in technical and vocational settings.', 'M3 7h18v13H3zM8 7V4h8v3M3 12h18m-11 0v2h4v-2'],
-    ['Tertiary education', 'Use AI responsibly in higher education, research and innovation.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9ZM3 12h18'],
-    ['Special educational needs (SEN)', 'Explore assistive AI tools for accessibility, independence and personalised learning.', 'M3 20v-3m5 3v-6m5 6v-9m5 9V8M3 12l5-5 4 2 8-6m-5 0h5v5'],
-    ['Working adults', 'Apply AI responsibly to improve productivity and solve problems at work.', 'M5 9h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Zm13 1h2a2 2 0 0 1 0 4h-2M3 21h18M10 6c-2-2 2-2 0-4m5 4c-2-2 2-2 0-4'],
-    ['Non-working adults', 'Build confidence using AI in daily life and staying safe online.', 'M3 10h5l11-5v14l-11-5H3zm5 4 2 6h3l-2-5m10-5 2-1m-2 5 2 1'],
-    ['Policy-makers and leaders', 'Develop the skills to guide responsible AI adoption, governance and policy.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9ZM3 12h18'],
-];
+$newTab = '<span class="visually-hidden" data-t="new_tab"> ' . e($t('new_tab')) . '</span>'
+    . '<svg class="ai4ai-out" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+$who = $group !== '' ? $pick($G[$group]['who']) : '';
+$first = $group !== '' ? $G[$group]['picks'] : ['foundation'];
+$rest = array_values(array_filter($ai4ai['order'], static fn ($k) => !in_array($k, $first, true)));
+
+$row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab): string {
+    $p = $P[$key];
+    $count = count($p['courses']) === 1 ? $t('one_course') : $t('n_courses', ['n' => (string) count($p['courses'])]);
+    return '<li class="ai4ai-row' . ($picked ? ' is-picked' : '') . '">'
+        . '<div><h4 lang="en">' . e($p['name']) . '</h4><p>' . e($pick($p['blurb'])) . '</p></div>'
+        . '<p class="ai4ai-meta">' . e($p['length']) . ' · ' . e($count) . ' · ' . e($t('free')) . '</p>'
+        . '<a href="' . e($p['url']) . '" target="_blank" rel="noopener"><span>' . e($t('open_pre'))
+        . '<span class="visually-hidden"> <span lang="en">' . e($p['name']) . '</span></span> ' . e($t('open_post')) . '</span>' . $newTab . '</a>'
+        . '</li>';
+};
 ?>
-<main class="ai4ai" id="main-content" tabindex="-1">
-  <header class="ai4ai-intro">
+<main class="ai4ai" id="main-content" tabindex="-1" lang="<?= e($htmlLang[$lang]) ?>"
+      data-lang="<?= e($lang) ?>" data-default-lang="<?= e($defaultLang) ?>" data-group="<?= e($group) ?>"
+      data-title-suffix="<?= e(' - ' . (string) config('site.full_name')) ?>">
+  <section class="ai4ai-intro" aria-labelledby="ai4ai-title">
     <div class="container ai4ai-hero">
       <div class="ai4ai-stage">
-        <h1 class="ai4ai-wordmark">AI4AI</h1>
-        <?php /* Finished frame of the cube animation: shown until the 3D scene draws, and kept if it cannot. */ ?>
-        <img class="ai4ai-poster" src="<?= e(asset('images/ai4ai/ai4ai-cube.webp')) ?>"
-             width="1200" height="720" alt="" role="presentation" fetchpriority="high">
-        <div class="ai4ai-canvas" aria-hidden="true"></div>
-        <div class="ai4ai-stage-controls">
-          <button class="ai4ai-theme-toggle" type="button" aria-pressed="false" hidden>Light background</button>
-          <button class="ai4ai-motion-toggle" type="button" aria-label="Pause AI4AI animation" hidden>Pause</button>
+        <h1 class="ai4ai-wordmark" id="ai4ai-title" data-t="h1"><?= e($t('h1')) ?></h1>
+        <div class="ai4ai-scene">
+          <?php /* Finished frame of the cube animation: shown until the 3D scene draws, and kept if it cannot. */ ?>
+          <img class="ai4ai-poster" src="<?= e(asset('images/ai4ai/ai4ai-cube.webp')) ?>"
+               width="1200" height="720" alt="" role="presentation" fetchpriority="high">
+          <div class="ai4ai-canvas" aria-hidden="true"></div>
+          <?php /* Sits under the word, inside the same 5:3 box as the poster and the 3D scene, so it lines up
+                   with the letters at every width. The nine squares are the cube's nine glazes, one per
+                   learner group. The portal keeps its English name in every language (fr/km fall back). */ ?>
+          <p class="ai4ai-portal" lang="en"><span class="ai4ai-portal-cubes" aria-hidden="true"><?= str_repeat('<i></i>', 9) ?></span><span class="ai4ai-portal-name"><?= e($t('portal')) ?></span></p>
+          <div class="ai4ai-stage-controls">
+            <button class="ai4ai-motion-toggle" type="button" aria-label="Pause AI4AI animation" hidden>Pause</button>
+          </div>
         </div>
       </div>
+
       <div class="ai4ai-hero-copy">
-        <p class="ai4ai-kicker">AI for All and Inclusion</p>
-        <p class="ai4ai-lead">Learn AI. Find your starting point.</p>
-        <p class="ai4ai-context">Explore training for everyday life, work and study through Mauritius’ national AI4AI programme.</p>
-        <a class="ai4ai-jump" href="#ai4ai-training" target="_self">Browse training platforms <span aria-hidden="true">↓</span></a>
+        <div class="ai4ai-toolbar">
+          <?php /* Each button names its language in that language. Hidden until ai4ai.js runs: without script, ?lang= links still work. */ ?>
+          <div class="ai4ai-lang" role="group" aria-label="<?= e($t('lang_group')) ?>" data-t-aria="lang_group" hidden>
+            <?php foreach ($langNames as $code => [$short, $name, $tag]): ?>
+            <button type="button" data-lang="<?= e($code) ?>" aria-pressed="<?= $code === $lang ? 'true' : 'false' ?>"><span aria-hidden="true"><?= e($short) ?></span><span class="visually-hidden" lang="<?= e($tag) ?>"><?= e($name) ?></span></button>
+            <?php endforeach; ?>
+          </div>
+          <button class="ai4ai-theme-toggle" type="button" aria-pressed="false" data-t="light" hidden><?= e($t('light')) ?></button>
+        </div>
+
+        <p class="ai4ai-lead" data-t="lead"><?= e($t('lead')) ?></p>
+        <p class="ai4ai-context" data-t-html="context"><?= $t('context') ?></p>
+
+        <form class="ai4ai-picker" action="<?= e(url('ai4ai')) ?>#ai4ai-courses" method="get">
+          <?php if ($lang !== $defaultLang): ?><input type="hidden" name="lang" value="<?= e($lang) ?>"><?php endif; ?>
+          <label for="ai4ai-for"><span data-t="label"><?= e($t('label')) ?></span></label>
+          <div class="ai4ai-picker-row">
+            <select id="ai4ai-for" name="for">
+              <option value=""><?= e($t('everyone')) ?></option>
+              <?php foreach ($G as $key => $g): ?>
+              <option value="<?= e($key) ?>"<?= $key === $group ? ' selected' : '' ?>><?= e($pick($g['label'])) ?></option>
+              <?php endforeach; ?>
+            </select>
+            <button type="submit" data-t="show"><?= e($t('show')) ?></button>
+          </div>
+          <p class="ai4ai-hint" data-t="hint"><?= e($t('hint')) ?></p>
+        </form>
       </div>
     </div>
-    <section class="container" aria-labelledby="ai4ai-starter-title">
-      <div class="ai4ai-starter">
-        <div>
-          <p class="ai4ai-starter-label">New to AI? Start here</p>
-          <h2 id="ai4ai-starter-title">Infosys Springboard</h2>
-          <p>MITCI’s flagship learning platform for AI4AI. Explore free digital learning from Infosys, including AI and other technology topics.</p>
-        </div>
-        <div class="ai4ai-starter-action">
-          <div class="ai4ai-starter-logo">
-            <img src="<?= e(asset('images/ai4ai/infosys.svg')) ?>" alt="" role="presentation">
-          </div>
-          <a class="ai4ai-starter-link" href="<?= e($springboardUrl) ?>" target="_blank" rel="noopener noreferrer">
-            Open Infosys Springboard <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-          <p>Register or log in on Infosys Springboard to start learning.</p>
-        </div>
-      </div>
-    </section>
-  </header>
-
-  <section class="container ai4ai-section" id="ai4ai-training" aria-labelledby="ai4ai-training-title">
-    <h2 id="ai4ai-training-title">Choose a training platform</h2>
-    <p class="ai4ai-section-intro">Courses take place on the provider’s website. Links open in a new tab. Check each provider for account requirements, costs and eligibility.</p>
-
-    <ul class="ai4ai-platforms">
-      <?php foreach ($providers as $provider): ?>
-        <?php if (($provider['launch'] ?? null) === 'soon'): ?>
-        <li class="ai4ai-platform ai4ai-platform--soon">
-          <?php /* Stand-in shapes, blurred: the card's outline without any of its content. */ ?>
-          <div class="ai4ai-soon-preview" aria-hidden="true">
-            <span class="ai4ai-soon-shape ai4ai-soon-shape--logo"></span>
-            <span class="ai4ai-soon-shape ai4ai-soon-shape--topic"></span>
-            <span class="ai4ai-soon-shape ai4ai-soon-shape--title"></span>
-            <span class="ai4ai-soon-shape"></span>
-            <span class="ai4ai-soon-shape"></span>
-            <span class="ai4ai-soon-shape ai4ai-soon-shape--short"></span>
-            <span class="ai4ai-soon-shape ai4ai-soon-shape--action"></span>
-          </div>
-          <div class="ai4ai-soon-message">
-            <p class="ai4ai-soon-badge">Launching soon</p>
-            <h3>A new training platform</h3>
-            <p>Another partner is joining AI4AI. Details will be shared at launch.</p>
-          </div>
-        </li>
-        <?php continue; endif; ?>
-        <li class="ai4ai-platform ai4ai-platform--<?= e($provider['accent']) ?>">
-          <div class="ai4ai-logo">
-            <img src="<?= e(asset('images/ai4ai/' . $provider['logo'])) ?>" alt="" role="presentation">
-          </div>
-          <p class="ai4ai-topic"><?= e($provider['topic']) ?></p>
-          <h3><?= e($provider['name']) ?></h3>
-          <p><?= e($provider['description']) ?></p>
-          <a class="ai4ai-provider-link" href="<?= e($provider['url']) ?>" target="_blank" rel="noopener noreferrer">
-            <span><?= e($provider['action']) ?></span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6m0-6-9 9m7-1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg>
-            <span class="visually-hidden">(opens in a new tab)</span>
-          </a>
-        </li>
-      <?php endforeach; ?>
-    </ul>
   </section>
 
-  <section class="ai4ai-audiences" aria-labelledby="ai4ai-audiences-title">
-    <div class="container ai4ai-section">
-      <h2 id="ai4ai-audiences-title">Who AI4AI is designed for</h2>
-      <p class="ai4ai-section-intro">The National AI Strategy identifies nine learner groups. Each group has different needs and a different starting point.</p>
-      <ol class="ai4ai-segments">
-        <?php foreach ($segments as $index => [$name, $description, $icon]): ?>
-          <li>
-            <span class="ai4ai-segment-number" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="<?= e($icon) ?>"/></svg>
-              <span><?= $index + 1 ?></span>
-            </span>
-            <div>
-              <h3><?= e($name) ?></h3>
-              <p><?= e($description) ?></p>
-            </div>
-          </li>
-        <?php endforeach; ?>
-      </ol>
-      <a class="ai4ai-strategy" href="<?= e(url('document/aistrategy')) ?>" target="_self">Read the National AI Strategy</a>
+  <section class="ai4ai-section" id="ai4ai-courses" aria-labelledby="ai4ai-courses-title">
+    <div class="container ai4ai-courses">
+      <div class="ai4ai-courses-aside">
+        <h2 class="ai4ai-section-title" id="ai4ai-courses-title" tabindex="-1"><?= e($group !== '' ? $t('title_for', ['who' => $who]) : $t('title_all')) ?></h2>
+        <p class="ai4ai-section-intro" data-t="intro"><?= e($t('intro')) ?></p>
+        <p class="ai4ai-status" id="ai4ai-status" role="status" aria-live="polite"><?= e($group !== '' ? $t('status_for', ['who' => $who]) : $t('status_all')) ?></p>
+        <a class="ai4ai-reset" id="ai4ai-reset" href="<?= e(url('ai4ai') . ($lang !== $defaultLang ? '?lang=' . $lang : '')) ?>#ai4ai-courses" data-t="reset"<?= $group === '' ? ' hidden' : '' ?>><?= e($t('reset')) ?></a>
+        <p class="ai4ai-signin">
+          <img src="<?= e(asset('images/ai4ai/infosys.svg')) ?>" alt="Infosys Springboard" width="92" height="30">
+          <span><span data-t="signin"><?= e($t('signin')) ?></span>
+          <strong class="ai4ai-course-lang" id="ai4ai-course-lang"<?= $t('course_lang') === '' ? ' hidden' : '' ?>><?= e($t('course_lang')) ?></strong></span>
+        </p>
+      </div>
+      <div class="ai4ai-results" id="ai4ai-results">
+        <div class="ai4ai-group">
+          <h3 class="ai4ai-group-title"><?= e($group !== '' ? $t('g_for', ['who' => $who]) : $t('g_start')) ?></h3>
+          <ul><?php foreach ($first as $key) { echo $row($key, $group !== ''); } ?></ul>
+        </div>
+        <div class="ai4ai-group">
+          <h3 class="ai4ai-group-title"><?= e($group !== '' ? $t('g_rest') : $t('g_all')) ?></h3>
+          <ul><?php foreach ($rest as $key) { echo $row($key, false); } ?></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ai4ai-section ai4ai-more" aria-labelledby="ai4ai-more-title">
+    <div class="container ai4ai-more-grid">
+      <div>
+        <h2 class="ai4ai-section-title" id="ai4ai-more-title" data-t="more_title"><?= e($t('more_title')) ?></h2>
+        <p class="ai4ai-section-intro" data-t="more_intro"><?= e($t('more_intro')) ?></p>
+      </div>
+      <ul class="ai4ai-more-list">
+        <li class="ai4ai-partner">
+          <div class="ai4ai-partner-logo"><img src="<?= e(asset('images/ai4ai/aws.png')) ?>" alt="" role="presentation" width="64" height="38"></div>
+          <div>
+            <h3 lang="en"><?= e($ai4ai['aws']['name']) ?></h3>
+            <p data-t="aws_blurb"><?= e($t('aws_blurb')) ?></p>
+            <a href="<?= e($ai4ai['aws']['url']) ?>" target="_blank" rel="noopener"><span data-t="aws_link"><?= e($t('aws_link')) ?></span><?= $newTab ?></a>
+          </div>
+        </li>
+        <li class="ai4ai-soon">
+          <?php /* Says only that more is coming: no partner is named anywhere in the page source before launch. */ ?>
+          <div class="ai4ai-soon-blur" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="ai4ai-soon-tag" data-t="soon_tag"><?= e($t('soon_tag')) ?></p>
+          <h3 data-t="soon_title"><?= e($t('soon_title')) ?></h3>
+          <p data-t="soon_text"><?= e($t('soon_text')) ?></p>
+        </li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="ai4ai-fair"><span data-t-html="fair"><?= $t('fair') ?></span>
+        <a href="<?= e(url('document/fairguidelines')) ?>" target="_self" data-t="fair_link"><?= e($t('fair_link')) ?></a></p>
     </div>
   </section>
 </main>
+<?php
+/*
+ * The same JSON for ai4ai.js. JSON_HEX_* keeps "</script>" and quotes inside
+ * strings from ending this element early.
+ */
+?>
+<script type="application/json" id="ai4ai-content"><?= json_encode($ai4ai, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?></script>
 <script type="module" src="<?= e(asset('js/ai4ai-hero.js')) ?>"></script>

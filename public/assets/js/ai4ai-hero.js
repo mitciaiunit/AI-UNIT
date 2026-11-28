@@ -290,6 +290,8 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
     if (running() && !rested()) time = Math.min(T.rest, time + dt);
     draw(time, dt);
     render();
+    // The portal name under the word fades in once the letters have landed (ai4ai.css).
+    stage.classList.toggle('is-formed', time >= T.form + 1.2);
     if ((running() && !rested()) || rippling) frame = requestAnimationFrame(loop);
     else updateButton();
   }
@@ -304,9 +306,11 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
   function updateButton() {
     if (!toggle) return;
     toggle.hidden = motionDisabled();
-    const action = rested() ? 'Replay' : userPaused ? 'Play' : 'Pause';
+    // Labels follow the page language (window.ai4aiT from ai4ai.js) when it is there.
+    const say = (key, fallback, vars) => (typeof window.ai4aiT === 'function' ? window.ai4aiT(key, vars) : fallback);
+    const action = rested() ? say('anim_replay', 'Replay') : userPaused ? say('anim_play', 'Play') : say('anim_pause', 'Pause');
     toggle.textContent = action;
-    toggle.setAttribute('aria-label', action + ' AI4AI animation');
+    toggle.setAttribute('aria-label', say('anim_label', action + ' AI4AI animation', { action }));
   }
 
   function sync() {
@@ -332,7 +336,7 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
 
   stage.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || motionDisabled() || userPaused) return;
-    const box = stage.getBoundingClientRect();
+    const box = holder.getBoundingClientRect();
     pointer.ndc.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
     pointer.x = rested() ? 0 : pointer.ndc.x;
     pointer.active = true;
@@ -369,6 +373,7 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
   reducedMotion.addEventListener('change', sync);
   new MutationObserver(sync).observe(root, { attributeFilter: ['class'] });
   if (intro) new MutationObserver(applyTheme).observe(intro, { attributeFilter: ['class'] });
+  window.addEventListener('ai4ai-lang-changed', updateButton);
 
   // Compile both meshes' shaders up front, off the main thread where the GPU
   // allows it, so the burst does not stall when the pieces first appear.

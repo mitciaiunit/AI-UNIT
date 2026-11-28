@@ -1,0 +1,616 @@
+{
+  "_about": "AI4AI page text and links. English, French and Kreol Morisien (km, html lang \"mfe\"). Ported from the 18 Nov 2026 concept. Kreol is the default language. French and Kreol were reviewed by a native speaker on 28 Nov 2026. Strings may contain <strong> only.",
+  "languages": [
+    "km",
+    "en",
+    "fr"
+  ],
+  "default_language": "km",
+  "order": [
+    "foundation",
+    "everyday",
+    "workplace",
+    "learning",
+    "discovering",
+    "applied",
+    "research",
+    "assistive",
+    "educators",
+    "organisations",
+    "governance",
+    "technical"
+  ],
+  "programs": {
+    "foundation": {
+      "name": "National AI Literacy Foundation",
+      "length": "5h 9m",
+      "courses": [
+        "Introduction to Artificial Intelligence",
+        "Artificial Intelligence and Machine Learning",
+        "AI Fundamentals",
+        "Azure AI Fundamentals: AI Principles"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014664171982290944954/overview",
+      "blurb": {
+        "en": "New to AI? Learn what it is, how it works and how to use it wisely.",
+        "fr": "Vous débutez en IA ? Découvrez son fonctionnement et apprenez comment l’utiliser à bon escient.",
+        "km": "Ou pe fek dekouver IA? Aprann ki li ete, kouma li marse ek kouma pou servi li dan enn fason responsab."
+      }
+    },
+    "everyday": {
+      "name": "AI for Everyday Life",
+      "length": "1h",
+      "courses": [
+        "Generative AI Capabilities and Security Risks",
+        "Gemini for Everyday Tasks"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014664289506648064972/overview",
+      "blurb": {
+        "en": "Make AI part of your everyday life. Use it confidently and learn to spot scams and false information.",
+        "fr": "Faites de l’IA un allié au quotidien. Utilisez-la avec confiance et apprenez à repérer les arnaques et les fausses informations.",
+        "km": "Aprann servi IA avek konfians dan ou lavi toulezour. Aprann osi rekonet bann danze, arnak ek fos informasion."
+      }
+    },
+    "workplace": {
+      "name": "AI for the Workplace",
+      "length": "1h 37m",
+      "courses": [
+        "AI in the Workplace",
+        "Ethical Use of AI in the Workplace",
+        "Practical AI Agents in the Workplace"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_0146642823464468481071/overview",
+      "blurb": {
+        "en": "Work smarter with AI. Protect information, verify results and remain accountable for your work.",
+        "fr": "Utilisez l’IA de manière responsable au travail : protégez les informations, vérifiez les résultats et assumez la responsabilité de vos décisions.",
+        "km": "Servi IA dan enn fason responsab dan ou travay: protez bann linformasion, verifie bann rezilta ek asim responsabilite pou ou bann desizion."
+      }
+    },
+    "learning": {
+      "name": "Learning with AI",
+      "length": "4h 40m",
+      "courses": [
+        "Prompt Engineering",
+        "Generative AI Landscape"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014669150960787456212/overview",
+      "blurb": {
+        "en": "Learn, create and solve problems with AI while keeping your critical thinking sharp.",
+        "fr": "Apprenez, créez et résolvez des problèmes avec l’IA, tout en gardant votre esprit critique.",
+        "km": "Servi IA pou aprann, kree ek rezoud problem. Gard ou lespri kritik."
+      }
+    },
+    "discovering": {
+      "name": "Discovering AI",
+      "length": "1h 4m",
+      "courses": [
+        "Introduction to Artificial Intelligence"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014671269427863552483/overview",
+      "blurb": {
+        "en": "Discover AI in everyday life and learn the basics of ethics and privacy.",
+        "fr": "Découvrez l’IA au quotidien et les bases de l’éthique et de la protection de la vie privée.",
+        "km": "Dekouver IA dan lavi toulezour. Aprann bann baz lor letik ek proteksion lavi prive."
+      }
+    },
+    "applied": {
+      "name": "Applied AI for Practical Skills",
+      "length": "39m",
+      "courses": [
+        "AI in the Manufacturing Industry"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_0146642647672340481069/overview",
+      "blurb": {
+        "en": "Put AI to work in technical and vocational trades, safely and confidently.",
+        "fr": "Mettez l’IA au service de votre métier technique ou professionnel, en toute sécurité.",
+        "km": "Aprann servi IA dan ou metie teknik ouswa profesionel, san pran risk initil."
+      }
+    },
+    "research": {
+      "name": "AI for Research and Knowledge Work",
+      "length": "33m",
+      "courses": [
+        "Getting started in NotebookLM"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_0146642791924613121070/overview",
+      "blurb": {
+        "en": "Strengthen your research, analysis and writing skills with AI.",
+        "fr": "Renforcez vos compétences en recherche, en analyse et en rédaction grâce à l’IA.",
+        "km": "Servi IA pou amelior ou konpetans dan resers, analiz ek ekritir."
+      }
+    },
+    "assistive": {
+      "name": "Accessible and Assistive AI",
+      "length": "47m",
+      "courses": [
+        "Accessibility and Design",
+        "Automating Transcription with Speech-to-Text"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_0146642931309854721074/overview",
+      "blurb": {
+        "en": "Discover AI tools that make everyday activities more accessible and support inclusion and independence.",
+        "fr": "Découvrez des outils d’IA qui facilitent le quotidien, favorisent l’inclusion et renforcent l’autonomie.",
+        "km": "Dekouver bann zouti IA ki fasilit lavi toulezour, favoriz linklizion ek ed dimounn vinn pli otonom."
+      }
+    },
+    "educators": {
+      "name": "Supporting Learning with AI",
+      "length": "45m",
+      "courses": [
+        "AI in Education: Adaptive Learning"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014674108245409792669/overview",
+      "blurb": {
+        "en": "Teachers, trainers and parents: discover how AI can help you support learners.",
+        "fr": "Enseignants, formateurs, parents : découvrez comment l’IA peut vous aider à accompagner les apprenants.",
+        "km": "Ansegnan, formater, paran: dekouver kouma IA kapav ed zot akonpagn bann dimounn ki pe aprann."
+      }
+    },
+    "organisations": {
+      "name": "Responsible AI in Organisations",
+      "length": "2h 4m",
+      "courses": [
+        "Securing AI: Governance, Ethics and Compliance",
+        "AI Privacy Law Fundamentals"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014669159830691840230/overview",
+      "blurb": {
+        "en": "Make responsible AI part of your organisation: adopt it ethically, securely and fairly.",
+        "fr": "Intégrez l’IA dans votre organisation de manière éthique, sûre et équitable.",
+        "km": "Servi IA dan ou lorganizasion dan enn fason etik, sekirize ek ekitab."
+      }
+    },
+    "governance": {
+      "name": "AI Governance and Leadership",
+      "length": "1h 18m",
+      "courses": [
+        "AI Governance, Risk Identification and Mapping",
+        "AI Governance, Ethics and Compliance"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014669166528454656214/overview",
+      "blurb": {
+        "en": "Lead responsible AI adoption through effective strategies and policies.",
+        "fr": "Pilotez une adoption responsable de l’IA grâce à des stratégies et des politiques adaptées.",
+        "km": "Met anplas bann stratezi ek politik pou adopte IA dan enn fason responsab."
+      }
+    },
+    "technical": {
+      "name": "AI Development and Technical Practice",
+      "length": "2h 49m",
+      "courses": [
+        "Generative AI on AWS",
+        "Building Generative AI Agents",
+        "Architecting Generative AI Solutions"
+      ],
+      "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_0146642865322147841073/overview",
+      "blurb": {
+        "en": "Turn ideas into AI solutions. Learn to build and deploy them using modern tools.",
+        "fr": "Transformez vos idées en solutions d’IA. Apprenez à les concevoir et à les déployer avec des outils modernes.",
+        "km": "Transform ou bann lide an solision IA. Aprann kree ek met zot an servis avek bann zouti modern."
+      }
+    }
+  },
+  "groups": {
+    "pre-primary": {
+      "picks": [
+        "discovering",
+        "educators"
+      ],
+      "label": {
+        "en": "Pre-primary",
+        "fr": "Préprimaire",
+        "km": "Pre-primer"
+      },
+      "who": {
+        "en": "pre-primary learners",
+        "fr": "les élèves du préprimaire",
+        "km": "bann zanfan dan pre-primer"
+      }
+    },
+    "primary": {
+      "picks": [
+        "discovering",
+        "learning"
+      ],
+      "label": {
+        "en": "Primary",
+        "fr": "Primaire",
+        "km": "Primer"
+      },
+      "who": {
+        "en": "primary learners",
+        "fr": "les élèves du primaire",
+        "km": "bann zelev primer"
+      }
+    },
+    "secondary": {
+      "picks": [
+        "learning",
+        "foundation"
+      ],
+      "label": {
+        "en": "Secondary",
+        "fr": "Secondaire",
+        "km": "Segonder"
+      },
+      "who": {
+        "en": "secondary students",
+        "fr": "les élèves du secondaire",
+        "km": "bann zelev segonder"
+      }
+    },
+    "tvet": {
+      "picks": [
+        "applied",
+        "workplace"
+      ],
+      "label": {
+        "en": "Technical and vocational education (TVET)",
+        "fr": "Formation technique et professionnelle (TVET)",
+        "km": "Formasion teknik ek profesionel (TVET)"
+      },
+      "who": {
+        "en": "TVET learners",
+        "fr": "les apprenants en formation technique et professionnelle",
+        "km": "bann aprenan dan formasion teknik ek profesionel"
+      }
+    },
+    "tertiary": {
+      "picks": [
+        "research",
+        "learning",
+        "technical"
+      ],
+      "label": {
+        "en": "Tertiary education",
+        "fr": "Enseignement supérieur",
+        "km": "Ledikasion tersier"
+      },
+      "who": {
+        "en": "tertiary students",
+        "fr": "les étudiants du supérieur",
+        "km": "bann etidian tersier"
+      }
+    },
+    "sen": {
+      "picks": [
+        "assistive",
+        "educators"
+      ],
+      "label": {
+        "en": "Special educational needs",
+        "fr": "Besoins éducatifs particuliers",
+        "km": "Bezwin edikatif spesial"
+      },
+      "who": {
+        "en": "learners with special educational needs",
+        "fr": "les apprenants ayant des besoins éducatifs particuliers",
+        "km": "bann aprenan ki ena bezwin edikatif spesial"
+      }
+    },
+    "working-adults": {
+      "picks": [
+        "workplace",
+        "organisations"
+      ],
+      "label": {
+        "en": "Working adults",
+        "fr": "Adultes en activité",
+        "km": "Adilt ki pe travay"
+      },
+      "who": {
+        "en": "working adults",
+        "fr": "les adultes en activité",
+        "km": "adilt ki pe travay"
+      }
+    },
+    "non-working-adults": {
+      "picks": [
+        "everyday",
+        "foundation"
+      ],
+      "label": {
+        "en": "Adults not in employment",
+        "fr": "Adultes sans activité professionnelle",
+        "km": "Adilt ki pa pe travay"
+      },
+      "who": {
+        "en": "non-working adults",
+        "fr": "les adultes sans activité professionnelle",
+        "km": "adilt ki pa pe travay"
+      }
+    },
+    "policy-makers": {
+      "picks": [
+        "governance",
+        "organisations"
+      ],
+      "label": {
+        "en": "Policy-makers and leaders",
+        "fr": "Décideurs et dirigeants",
+        "km": "Desider ek dirizan"
+      },
+      "who": {
+        "en": "policy-makers and leaders",
+        "fr": "les décideurs et dirigeants",
+        "km": "desider ek dirizan"
+      }
+    }
+  },
+  "aws": {
+    "name": "AI Foundations on AWS",
+    "url": "https://learninghub.myt.mu/courses/ai-foundations-ai-foundational-10"
+  },
+  "strings": {
+    "doc_title": {
+      "en": "AI4AI: AI for everyone. Your journey starts here.",
+      "fr": "AI4AI : Apprenez l'IA. Trouvez par où commencer.",
+      "km": "AI4AI: Aprann IA. Dekouver par ki ou kapav koumanse."
+    },
+    "skip": {
+      "en": "Skip to main content",
+      "fr": "Aller au contenu principal",
+      "km": "Al direk lor kontni prinsipal"
+    },
+    "lang_group": {
+      "en": "Language",
+      "fr": "Langue",
+      "km": "Lang"
+    },
+    "book": {
+      "en": "Book a lab session",
+      "fr": "Réserver une séance au labo",
+      "km": "Rezerv enn sesion dan lab"
+    },
+    "light": {
+      "en": "Light background",
+      "fr": "Fond clair",
+      "km": "Fon kler"
+    },
+    "nav_action": {
+      "en": "AI in Action",
+      "fr": "L'IA en action",
+      "km": "IA an aksion"
+    },
+    "nav_framework": {
+      "en": "AI Framework",
+      "fr": "Cadre de l'IA",
+      "km": "Kad IA"
+    },
+    "nav_highlights": {
+      "en": "Highlights",
+      "fr": "Nos initiatives",
+      "km": "Nou bann initiativ"
+    },
+    "nav_about": {
+      "en": "About us",
+      "fr": "A propos",
+      "km": "Kisannla nou ete?"
+    },
+    "nav_contact": {
+      "en": "Contact us",
+      "fr": "Contactez-nous",
+      "km": "Kontakte nou"
+    },
+    "h1": {
+      "en": "AI4AI: AI for All and Inclusion",
+      "fr": "AI4AI : AI for All and Inclusion",
+      "km": "AI4AI: AI for All and Inclusion"
+    },
+    "portal": {
+      "en": "The National AI Learning Portal",
+      "fr": "",
+      "km": ""
+    },
+    "lead": {
+      "en": "Building AI Native Nation. AI for everyone. Your journey starts here.",
+      "fr": "Ensemble, bâtissons une nation à l’ère de l’IA. L’IA pour tous. Tout commence ici.",
+      "km": "Fer IA vinn enn lafors pou tou Morisien. IA pou tou dimounn. Ou parkour koumanse isi."
+    },
+    "context": {
+      "en": "<strong>AI for All and Inclusion</strong> is the national AI programme of Mauritius. Discover free courses to build your AI skills, whatever your age or background.",
+      "fr": "<strong>AI for All and Inclusion</strong> est le programme national d’IA de Maurice. Développez vos compétences en IA grâce à des cours gratuits, quels que soient votre âge et votre parcours.",
+      "km": "<strong>AI for All and Inclusion</strong> se program nasional IA Moris. Devlop ou konpetans dan IA avek bann kour gratis, ninport ki laz ou ena ouswa ki ou parkour."
+    },
+    "label": {
+      "en": "Choose your profile",
+      "fr": "Choisissez votre profil",
+      "km": "Swazir ou profil"
+    },
+    "optional": {
+      "en": "",
+      "fr": "",
+      "km": ""
+    },
+    "everyone": {
+      "en": "Everyone (all courses)",
+      "fr": "Tous les profils (tous les cours)",
+      "km": "Tou profil (tou bann kour)"
+    },
+    "show": {
+      "en": "Explore courses",
+      "fr": "Découvrir les cours",
+      "km": "Dekouver bann kour"
+    },
+    "hint": {
+      "en": "All courses are open to you, whatever your profile.",
+      "fr": "Quel que soit votre profil, tous les cours vous sont accessibles.",
+      "km": "Ninport ki profil ou swazir, ou kapav swiv tou bann kour."
+    },
+    "title_all": {
+      "en": "Build your AI skills",
+      "fr": "Développez vos compétences en IA",
+      "km": "Devlop ou konpetans dan IA"
+    },
+    "title_for": {
+      "en": "Recommended courses for {who}",
+      "fr": "Cours recommandés pour {who}",
+      "km": "Kour rekomande pou {who}"
+    },
+    "intro": {
+      "en": "Explore 12 free learning pathways on Infosys Springboard. Choose your profile to find the courses most relevant to you.",
+      "fr": "Découvrez 12 parcours gratuits sur Infosys Springboard. Choisissez votre profil pour trouver les cours qui vous correspondent.",
+      "km": "Dekouver 12 parkour gratis lor Infosys Springboard. Swazir ou profil pou truv bann kour ki pli adapte pou ou."
+    },
+    "status_all": {
+      "en": "Explore all 12 pathways.",
+      "fr": "Découvrez les 12 parcours.",
+      "km": "Dekouver toule 12 parkour."
+    },
+    "status_for": {
+      "en": "Recommendations for {who} appear first. All 12 pathways remain available.",
+      "fr": "Les parcours recommandés pour {who} apparaissent en premier. Les 12 parcours restent accessibles.",
+      "km": "Bann parkour rekomande pou {who} paret an premie. Ou ankor kapav aksed toule 12 parkour."
+    },
+    "reset": {
+      "en": "Explore all courses",
+      "fr": "Découvrir tous les cours",
+      "km": "Dekouver tou bann kour"
+    },
+    "signin": {
+      "en": "Sign in to Infosys Springboard or create a free account to access your courses.",
+      "fr": "Connectez-vous à Infosys Springboard ou créez un compte gratuit pour accéder aux cours.",
+      "km": "Konekte lor Infosys Springboard ouswa kree enn kont gratis pou gagn akse bann kour."
+    },
+    "course_lang": {
+      "en": "",
+      "fr": "Les cours sur Infosys Springboard sont actuellement en anglais.",
+      "km": "Pou le moman, bann kour lor Infosys Springboard zot an angle."
+    },
+    "g_start": {
+      "en": "Take your first step",
+      "fr": "Commencez dès aujourd’hui",
+      "km": "Ou laventir kumans isi"
+    },
+    "g_for": {
+      "en": "Recommended for {who}",
+      "fr": "Recommandés pour {who}",
+      "km": "Rekomande pou {who}"
+    },
+    "g_all": {
+      "en": "Explore all AI4AI pathways",
+      "fr": "Découvrez tous les parcours AI4AI",
+      "km": "Dekouver tou bann parkour AI4AI"
+    },
+    "g_rest": {
+      "en": "Keep exploring: all other pathways are open to you",
+      "fr": "Poursuivez votre découverte : les autres parcours vous sont aussi accessibles",
+      "km": "Kontign dekouver: ou kapav swiv tou bann lezot parkour osi"
+    },
+    "one_course": {
+      "en": "1 course",
+      "fr": "1 cours",
+      "km": "1 kour"
+    },
+    "n_courses": {
+      "en": "{n} courses",
+      "fr": "{n} cours",
+      "km": "{n} kour"
+    },
+    "free": {
+      "en": "Free",
+      "fr": "Gratuit",
+      "km": "Gratis"
+    },
+    "open_pre": {
+      "en": "Open",
+      "fr": "Ouvrir",
+      "km": "Ouver"
+    },
+    "open_post": {
+      "en": "on Springboard",
+      "fr": "sur Springboard",
+      "km": "lor Springboard"
+    },
+    "new_tab": {
+      "en": "(opens in a new tab)",
+      "fr": "(s'ouvre dans un nouvel onglet)",
+      "km": "(pou ouver dan enn nouvo onglet)"
+    },
+    "more_title": {
+      "en": "Keep learning. Explore more AI courses.",
+      "fr": "Allez plus loin avec d’autres cours d’IA",
+      "km": "Kontign aprann. Dekouver lezot kour IA."
+    },
+    "more_intro": {
+      "en": "Discover additional AI courses from our partners. Access each course directly on the provider’s website.",
+      "fr": "Découvrez d’autres cours d’IA proposés par nos partenaires. Accédez à chaque cours directement sur le site du partenaire.",
+      "km": "Dekouver lezot kour IA ki nou bann partner ofer. Aksed sak kour direk lor sit partner-la."
+    },
+    "aws_blurb": {
+      "en": "Learn at your own pace with this free, 7-hour my.t course on generative AI, prompting and Amazon PartyRock.",
+      "fr": "Découvrez l’IA générative, l’art de formuler des requêtes (prompting) et Amazon PartyRock avec ce cours gratuit de 7 heures proposé par my.t, à suivre à votre rythme.",
+      "km": "Aprann dan ou prop rit avek sa kour gratis 7 erdtan ki my.t ofer lor IA zeneratif, kouma formul bann demann (prompting) ek Amazon PartyRock."
+    },
+    "aws_link": {
+      "en": "Explore the course on my.t",
+      "fr": "Découvrir le cours sur my.t",
+      "km": "Dekouver kour-la lor my.t"
+    },
+    "soon_tag": {
+      "en": "Coming soon",
+      "fr": "Bientôt",
+      "km": "Byento"
+    },
+    "soon_title": {
+      "en": "More learning opportunities coming soon",
+      "fr": "Bientôt, de nouvelles possibilités de formation",
+      "km": "Byento, plis posibilite pou aprann"
+    },
+    "soon_text": {
+      "en": "Check back here to discover new AI4AI partners.",
+      "fr": "Retrouvez bientôt ici les nouveaux partenaires d’AI4AI.",
+      "km": "Revin lor sa paz-la pou dekouver bann nouvo partner AI4AI."
+    },
+    "fair": {
+      "en": "<strong>Learn AI. Use it responsibly.</strong> Every pathway follows the Mauritius FAIR Guidelines: Fairness, Accountability, Inclusiveness and Integrity, and Responsibility.",
+      "fr": "<strong>Apprenez à utiliser l’IA de manière responsable.</strong> Chaque parcours suit les FAIR Guidelines de Maurice : Fairness, Accountability, Inclusiveness and Integrity, Responsibility (équité, redevabilité, inclusion et intégrité, responsabilité).",
+      "km": "<strong>Aprann servi IA dan enn fason responsab.</strong> Sak parkour swiv bann FAIR Guidelines Moris: Fairness, Accountability, Inclusiveness and Integrity, Responsibility (lekite, redevabilite, linklizion ek lintegrite, responsabilite)."
+    },
+    "fair_link": {
+      "en": "Explore the FAIR Guidelines",
+      "fr": "Découvrir les FAIR Guidelines",
+      "km": "Dekouver bann FAIR Guidelines"
+    },
+    "docs": {
+      "en": "Useful documents",
+      "fr": "Ressources Utiles",
+      "km": "Dokiman pratik"
+    },
+    "diva_note": {
+      "en": "DIVA, the AI Unit's assistant, opens here on the live site.",
+      "fr": "DIVA, l'assistant virtuel de l'AI Unit, s'ouvre ici sur le site officiel.",
+      "km": "DIVA, asistan virtiel AI Unit, ouver isi lor sit ofisiel."
+    },
+    "diva_label": {
+      "en": "Ask DIVA, your AI Unit assistant",
+      "fr": "Posez vos questions à DIVA, l’assistant virtuel de l’AI Unit",
+      "km": "Poz ou kestion DIVA, asistan virtiel AI Unit"
+    },
+    "anim_pause": {
+      "en": "Pause",
+      "fr": "Pause",
+      "km": "Poz"
+    },
+    "anim_play": {
+      "en": "Play",
+      "fr": "Lancer",
+      "km": "Lans"
+    },
+    "anim_replay": {
+      "en": "Replay",
+      "fr": "Relancer",
+      "km": "Relans"
+    },
+    "anim_label": {
+      "en": "{action} AI4AI animation",
+      "fr": "{action} : animation AI4AI",
+      "km": "{action} animasion AI4AI"
+    },
+    "meta_description": {
+      "en": "Discover free AI courses and build your skills with AI4AI, the national AI for All and Inclusion programme of Mauritius.",
+      "fr": "Découvrez des cours gratuits d’intelligence artificielle et développez vos compétences avec AI4AI, le programme national AI for All and Inclusion de Maurice.",
+      "km": "Dekouver bann kour gratis lor IA ek devlop ou konpetans avek AI4AI, program nasional AI for All and Inclusion Moris."
+    }
+  }
+}

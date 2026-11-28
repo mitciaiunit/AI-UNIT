@@ -14,10 +14,14 @@
  *   $description    one sentence describing THIS page - required for a public
  *                   page; a shared fallback is a wasted search result
  *   $canonicalPath  route path this page should be indexed as, when it differs
- *                   from the requested one (/home canonicalises to /)
+ *                   from the requested one (/home canonicalises to /); it may
+ *                   carry a query string when that selects a language
+ *   $alternates     hreflang => absolute URL, for a page published in several
+ *                   languages (AI4AI); every version lists the same set
  *   $ogType         "website" (default) or "article"
  *   $ogImage        asset path for a page-specific card; defaults to the
  *                   site's own social image
+ *   $ogImageAlt     description of $ogImage, when a page sets its own card
  *   $noindex        true for anything that must stay out of search results
  */
 
@@ -53,6 +57,9 @@ $ogImageSize = @getimagesize($ogImageFile);
 <meta name="description" content="<?= e($description) ?>">
 <?php endif; ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
+<?php foreach (($alternates ?? []) as $hreflang => $href): ?>
+<link rel="alternate" hreflang="<?= e((string) $hreflang) ?>" href="<?= e($href) ?>">
+<?php endforeach; ?>
 <meta property="og:site_name" content="<?= e((string) config('site.name')) ?>">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="<?= e($ogType) ?>">
@@ -67,4 +74,4 @@ $ogImageSize = @getimagesize($ogImageFile);
 <meta property="og:image:height" content="<?= e((string) $ogImageSize[1]) ?>">
 <meta property="og:image:type" content="<?= e($ogImageSize['mime']) ?>">
 <?php endif; ?>
-<meta property="og:image:alt" content="AI Unit - Ministry of Information Technology, Communication and Innovation, Republic of Mauritius">
+<meta property="og:image:alt" content="<?= e($ogImageAlt ?? 'AI Unit - Ministry of Information Technology, Communication and Innovation, Republic of Mauritius') ?>">

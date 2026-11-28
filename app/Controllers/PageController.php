@@ -60,20 +60,67 @@ final class PageController extends Controller
     }
 
     /**
-     * AI4AI is published unlisted for Ministry review: reachable by its URL,
-     * but not in the navigation (includes/navbar.php) and kept out of search
-     * results. At launch, add the nav link and remove 'noindex' so the page
-     * also gets its canonical and Open Graph tags (see includes/meta.php).
+     * AI4AI: the national AI for All and Inclusion course finder.
+     *
+     * All page text and links live in pages/ai4ai-content.json, in English,
+     * French and Kreol Morisien. The page is rendered on the server in the
+     * language asked for by ?lang= (English otherwise) with the group from
+     * ?for= already applied, so a shared link opens as it was shared and the
+     * page works without JavaScript. assets/js/ai4ai.js then switches
+     * language and group in place, from the same JSON.
+     *
+     * Search engines index the English page: the canonical drops the query
+     * string (see includes/meta.php).
      */
     public function ai4ai(): void
     {
+        $content = json_decode(
+            (string) file_get_contents(dirname(__DIR__, 2) . '/pages/ai4ai-content.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        // Kreol by default; English and French are one click (or ?lang=) away.
+        $default = $content['default_language'];
+        $lang = (string) ($_GET['lang'] ?? $default);
+        if (!in_array($lang, $content['languages'], true)) {
+            $lang = $default;
+        }
+
+        $group = (string) ($_GET['for'] ?? '');
+        if (!isset($content['groups'][$group])) {
+            $group = '';
+        }
+
+        // Each language is its own indexable address: /ai4ai for Kreol and
+        // ?lang=en / ?lang=fr for the others, linked to each other by hreflang.
+        // Google accepts only ISO 639-1 codes in hreflang, and Kreol Morisien
+        // has none (its code, mfe, is ISO 639-3), so the Kreol page is the
+        // x-default rather than an hreflang of its own.
+        $path = static fn (string $code): string => 'ai4ai' . ($code === $default ? '' : '?lang=' . $code);
+        $alternates = ['x-default' => canonical_url($path($default))];
+        foreach ($content['languages'] as $code) {
+            if ($code !== $default) {
+                $alternates[$code] = canonical_url($path($code));
+            }
+        }
+
         $this->view('ai4ai', [
-            'title' => 'AI4AI',
-            'description' => 'Explore AI training platforms and learn about Mauritius’ AI for All and Inclusion programme.',
+            // A shared French or English link shows its own title and summary.
+            'title' => $content['strings']['doc_title'][$lang] ?: $content['strings']['doc_title']['en'],
+            'description' => $content['strings']['meta_description'][$lang] ?: $content['strings']['meta_description']['en'],
+            'canonicalPath' => $path($lang),
+            'alternates' => $alternates,
+            'defaultLang' => $default,
             'navCurrent' => 'ai4ai',
-            'noindex' => true,
+            'ogImage' => 'images/ai4ai/ai4ai-og.jpg',
+            'ogImageAlt' => 'AI4AI, written in coloured cubes',
             'pageStyles' => ['ai4ai.css'],
             'pageScripts' => ['ai4ai.js'],
+            'ai4ai' => $content,
+            'lang' => $lang,
+            'group' => $group,
         ]);
     }
 
