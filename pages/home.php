@@ -33,7 +33,7 @@ $isHome = true;
     <div class="about-grid">
       <div class="about-left">
         <p class="about-mission-text" data-i18n="about_mission_quote">"Mauritius is committed to becoming a smart, inclusive and future-ready nation - where every citizen benefits from responsible AI."</p>
-        <p class="about-body" data-i18n="about_body1">The AI Unit is the dedicated body established under the Ministry of Information Technology, Communication and Innovation (MITCI) to lead Mauritius' artificial intelligence journey. We coordinate AI governance, promote innovation, and ensure that technology serves all Mauritians - fairly and transparently.</p>
+        <p class="about-body" data-i18n="about_body1">The AI Unit is the dedicated body established under the Ministry of Information Technology, Communication and Innovation (MITCI) to lead the artificial intelligence journey of Mauritius. We coordinate AI governance, promote innovation, and ensure that technology serves all Mauritians - fairly and transparently.</p>
         <p class="about-body" data-i18n="about_body2">We are the strategic vehicle for MITCI's <strong>Digital Transformation 2025 - 2029</strong> blueprint - a bold roadmap to modernise public services and position Mauritius as a leading AI nation in Africa.</p>
         <p class="about-body" data-i18n="about_body3">Whether you are a citizen curious about AI, a business exploring new solutions, or a student building your future - the AI Unit is here for you.</p>
         <div class="diva-callout" aria-label="DIVA AI assistant">
@@ -70,7 +70,7 @@ $isHome = true;
           <h3 data-i18n="objectives_title">Our Six Objectives</h3>
           <ul class="objectives-list" aria-label="Objectives list">
             <li data-i18n="obj1">Govern Trusted AI</li><li data-i18n="obj2">Modernize Public Services</li><li data-i18n="obj3">Grow the AI Ecosystem</li>
-            <li data-i18n="obj4">Build Future-Ready Skills</li><li data-i18n="obj5">Strengthen Data Infrastructure</li><li data-i18n="obj6">Elevate Mauritius' Global Standing</li>
+            <li data-i18n="obj4">Build Future-Ready Skills</li><li data-i18n="obj5">Strengthen Data Infrastructure</li><li data-i18n="obj6">Elevate the Global Standing of Mauritius</li>
           </ul>
         </div>
       </div>
@@ -382,8 +382,8 @@ $isHome = true;
         </div>
         <div class="doc-body">
           <div class="doc-kicker" data-i18n="doc2_title">AI STRATEGY</div>
-          <h3>Mauritius' First National AI Strategy</h3>
-          <p data-i18n="doc2_desc">Mauritius' first national AI strategy - governance, adoption framework, sectoral applications.</p>
+          <h3>The First National AI Strategy of Mauritius</h3>
+          <p data-i18n="doc2_desc">The first national AI strategy of Mauritius - governance, adoption framework, sectoral applications.</p>
           <div class="doc-meta">
             <span class="meta-chip" data-i18n="doc2_pages">74 Pages</span>
             <span class="meta-chip">2025 - 2029</span>
@@ -400,7 +400,7 @@ $isHome = true;
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
               <span data-i18n="doc_view">View Online</span>
             </a>
-            <button type="button" class="btn-view-doc btn-listen-audio doc-btn doc-btn-audio" data-audio="<?= e(asset('audio/AIStrategy.mp3')) ?>" data-doc-title="Mauritius' First National AI Strategy" aria-pressed="false" aria-label="Listen to Mauritius' First National AI Strategy">
+            <button type="button" class="btn-view-doc btn-listen-audio doc-btn doc-btn-audio" data-audio="<?= e(asset('audio/AIStrategy.mp3')) ?>" data-doc-title="The First National AI Strategy of Mauritius" aria-pressed="false" aria-label="Listen to the First National AI Strategy of Mauritius">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a10 10 0 0 1 0 13"/></svg>
               <span data-i18n="doc_play">Listen</span>
             </button>
@@ -519,7 +519,7 @@ $isHome = true;
   <div class="container">
     <div class="section-eyebrow" style="opacity:0;visibility:hidden;height:0;margin-bottom:0;">-</div>
     <h2 class="section-title" id="team-title"><span data-i18n="team_title1">The People</span> <em data-i18n="team_title2">Behind the Work</em></h2>
-    <p class="section-desc" data-i18n="team_desc">Meet the experts driving Mauritius' AI strategy and digital transformation.</p>
+    <p class="section-desc" data-i18n="team_desc">Meet the experts driving our national AI strategy and digital transformation.</p>
     <div class="team-tabs" role="tablist" aria-label="Team members">
       <?php
       /*

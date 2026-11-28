@@ -263,7 +263,7 @@
               </div>
               <div class="reveal-image">
                 <img src="<?= e(asset('images/highlights/framework.png')) ?>" width="745" height="701"
-                     alt="The rebuilt Framework Library page, showing cards for the Digital Transformation Blueprint and Mauritius' First National AI Strategy, each with download, view online and listen options."
+                     alt="The rebuilt Framework Library page, showing cards for the Digital Transformation Blueprint and the First National AI Strategy of Mauritius, each with download, view online and listen options."
                      loading="lazy" decoding="async">
               </div>
             </div>
