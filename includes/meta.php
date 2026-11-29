@@ -75,3 +75,52 @@ $ogImageSize = @getimagesize($ogImageFile);
 <meta property="og:image:type" content="<?= e($ogImageSize['mime']) ?>">
 <?php endif; ?>
 <meta property="og:image:alt" content="<?= e($ogImageAlt ?? 'AI Unit - Ministry of Information Technology, Communication and Innovation, Republic of Mauritius') ?>">
+<?php
+/*
+ * Google Search Console ownership check (URL-prefix property for the /aim/
+ * site). The token comes from the server's .env, so it can be added or
+ * changed without a code release; empty means no tag. Google reads it from
+ * the home page; it is harmless on the others. Removing it later makes Google
+ * drop the verification: https://support.google.com/webmasters/answer/9008080
+ */
+$siteVerification = trim((string) env('GOOGLE_SITE_VERIFICATION', ''));
+if ($siteVerification !== ''): ?>
+<meta name="google-site-verification" content="<?= e($siteVerification) ?>">
+<?php endif;
+
+/*
+ * Structured data on the home page only: who publishes the site. Facts only,
+ * all already shown on the site. The email address is left out on purpose:
+ * the site assembles it in JavaScript to keep it from address harvesters.
+ */
+if ($isHome ?? false):
+    $home = canonical_url('');
+    $structured = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'GovernmentOrganization',
+                '@id' => $home . '#organization',
+                'name' => (string) config('site.name'),
+                'url' => $home,
+                'logo' => asset_url('images/logo.webp'),
+                'areaServed' => 'Mauritius',
+                'parentOrganization' => [
+                    '@type' => 'GovernmentOrganization',
+                    'name' => 'Ministry of Information Technology, Communication and Innovation',
+                    'url' => 'https://mitci.govmu.org/mitci/',
+                ],
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => $home . '#website',
+                'name' => (string) config('site.name'),
+                'url' => $home,
+                'inLanguage' => 'en',
+                'publisher' => ['@id' => $home . '#organization'],
+            ],
+        ],
+    ];
+    ?>
+<script type="application/ld+json"><?= json_encode($structured, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php endif; ?>

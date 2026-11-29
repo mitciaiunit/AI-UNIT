@@ -13,9 +13,9 @@ const ASSET_BASE = AI_UNIT_CONFIG.assetBase || '/assets';
 // Translation Data - English only
 const translations = {
   en: {
-    nav_action: "AI in Action", nav_framework: "Framework", nav_about: "About Us", nav_contact: "Contact Us", nav_ailab: "AI Lab", nav_highlights: "Highlights", nav_marketplace: "AI Marketplace", accessibility: "Accessibility",
+    nav_action: "AI in Action", nav_framework: "Framework", nav_about: "About Us", nav_contact: "Contact Us", nav_ailab: "AI Lab", nav_highlights: "Highlights", nav_marketplace: "AI Marketplace", nav_portal: "National AI Learning Portal", accessibility: "Accessibility",
     hero_title_prefix: "Where", hero_title_suffix: "Meets Impact", hero_subtitle: "Welcome to the AI Unit - your guide to how artificial intelligence is making public services smarter, faster, and fairer for every citizen.",
-    hero_cta_marketplace: "Explore Regional AI Marketplace", hero_cta_learn: "Learn More", hero_cta_ailab: "Book an AI Lab session", badge_fair: "FAIR Guidelines", badge_ai4all: "AI4ALL Inclusion", badge_marketplace: "AI Marketplace", badge_smart: "Smart Services", badge_ppp: "PPP Adoption", badge_privacy: "Data Privacy",
+    hero_cta_portal: "National AI Learning Portal", hero_cta_marketplace: "Explore Regional AI Marketplace", hero_cta_learn: "Learn More", hero_cta_ailab: "Book an AI Lab session", badge_fair: "FAIR Guidelines", badge_ai4all: "AI4ALL Inclusion", badge_marketplace: "AI Marketplace", badge_smart: "Smart Services", badge_ppp: "PPP Adoption", badge_privacy: "Data Privacy",
     ailab_eyebrow: "AI Unit Facility", ailab_title1: "Explore the", ailab_title2: "AI Lab",
     ailab_desc: "A space at the AI Unit for learning, exploring and working with artificial intelligence - available primarily to students from colleges and universities, researchers, educators and members of the public.",
     ailab_tag1: "College & university students", ailab_tag2: "Researchers", ailab_tag3: "Educators", ailab_tag4: "Members of the public",
@@ -596,9 +596,19 @@ document.querySelectorAll('[data-scroll]').forEach(el=>{
   el.addEventListener('click',e=>{
     e.preventDefault();
     const target=document.getElementById(el.dataset.scroll);
-    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-    // No focus return: the user is being sent to a section, so pulling focus
-    // back up to the hamburger would undo the navigation they just asked for.
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      // Move keyboard and screen-reader focus with the scroll. Without this,
+      // focus stayed on the link (e.g. hero "Learn More"), so the next Tab
+      // went to whatever followed the link instead of into the section.
+      // The section's heading takes focus; tabindex=-1 lets it be focused by
+      // script without adding it to the Tab order.
+      const heading=target.querySelector('h1,h2')||target;
+      if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');
+      heading.focus({preventScroll:true});
+    }
+    // No focus return to the hamburger: the user is being sent to a section,
+    // and pulling focus back up would undo the navigation they asked for.
     closeMobileMenu(false);
   });
 });

@@ -80,15 +80,15 @@
 }
 .ai4ai-portal-cubes { display: flex; gap: .2em; }
 .ai4ai-portal-cubes i { width: .5em; height: .5em; border-radius: 2px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18); }
-.ai4ai-portal-cubes i:nth-child(1) { background: #d9502f; }
-.ai4ai-portal-cubes i:nth-child(2) { background: #e29a1f; }
-.ai4ai-portal-cubes i:nth-child(3) { background: #b8875f; }
-.ai4ai-portal-cubes i:nth-child(4) { background: #6f9a35; }
-.ai4ai-portal-cubes i:nth-child(5) { background: #16857f; }
-.ai4ai-portal-cubes i:nth-child(6) { background: #2f6fc4; }
-.ai4ai-portal-cubes i:nth-child(7) { background: #1d3480; }
-.ai4ai-portal-cubes i:nth-child(8) { background: #7a46a6; }
-.ai4ai-portal-cubes i:nth-child(9) { background: #c23d78; }
+.ai4ai-portal-cubes i:nth-child(1) { background: var(--ai4ai-1); }
+.ai4ai-portal-cubes i:nth-child(2) { background: var(--ai4ai-2); }
+.ai4ai-portal-cubes i:nth-child(3) { background: var(--ai4ai-3); }
+.ai4ai-portal-cubes i:nth-child(4) { background: var(--ai4ai-4); }
+.ai4ai-portal-cubes i:nth-child(5) { background: var(--ai4ai-5); }
+.ai4ai-portal-cubes i:nth-child(6) { background: var(--ai4ai-6); }
+.ai4ai-portal-cubes i:nth-child(7) { background: var(--ai4ai-7); }
+.ai4ai-portal-cubes i:nth-child(8) { background: var(--ai4ai-8); }
+.ai4ai-portal-cubes i:nth-child(9) { background: var(--ai4ai-9); }
 .ai4ai-portal-name { text-wrap: balance; }
 /* While the 3D scene plays, the name waits for the letters to land, then the
    squares click into place left to right and the name rises in. Without the

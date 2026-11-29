@@ -25,6 +25,7 @@ $navTarget = static function (string $sectionId) use ($isHome): string {
         <li><a <?= $navTarget('about-combined') ?> data-i18n="footer_about">About Us</a></li>
         <li><a <?= $navTarget('team') ?> data-i18n="footer_team">Meet the Team</a></li>
         <li><a href="<?= e(url('ai-lab')) ?>" data-i18n="nav_ailab">AI Lab</a></li>
+        <li><a href="<?= e(url('ai4ai')) ?>" data-i18n="nav_portal">National AI Learning Portal</a></li>
         <li><a <?= $navTarget('action') ?> data-i18n="footer_action">AI in Action</a></li>
         <li><a <?= $navTarget('strategy') ?> data-i18n="footer_framework">AI Framework</a></li>
         <li><a href="<?= e(url('highlights')) ?>" data-i18n="nav_highlights">Highlights</a></li>
@@ -34,6 +35,7 @@ $navTarget = static function (string $sectionId) use ($isHome): string {
         <li><a href="<?= e(url('document/fairguidelines')) ?>" data-i18n="footer_fair">FAIR Guidelines</a></li>
         <li><a href="<?= e(url('document/blueprint')) ?>" data-i18n="footer_blueprint">Digital Blueprint</a></li>
         <li><a href="<?= e(url('document/playbook')) ?>" data-i18n="footer_playbook">AI Playbook</a></li>
+        <li><a href="https://aimarketplace.govmu.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="nav_marketplace">AI Marketplace</span> <svg class="footer-ext" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
       </ul></div>
       <div class="footer-col"><h2 class="footer-col-title" data-i18n="footer_info">Information</h2><ul>
         <li><a href="<?= e(url('privacy-policy')) ?>" data-i18n="footer_privacy">Privacy Policy</a></li>
