@@ -1,4 +1,7 @@
 :root {
+  /* The nine AI4AI cube colours, shared by the hero button and the AI4AI page. */
+  --ai4ai-1:#d9502f; --ai4ai-2:#e29a1f; --ai4ai-3:#b8875f; --ai4ai-4:#6f9a35; --ai4ai-5:#16857f;
+  --ai4ai-6:#2f6fc4; --ai4ai-7:#1d3480; --ai4ai-8:#7a46a6; --ai4ai-9:#c23d78;
   --bg: #F7F8FC;
   --surface: #FFFFFF;
   --surface-2: #F0F2F9;
@@ -526,7 +529,9 @@ html.a11y-hide-images .hero-poster{
     flex-shrink:0;
     transition:background-color var(--trans);
 }
-/* On hover .btn-primary turns white; the tile tints so the circle keeps its edge. */
+/* On hover .btn-primary turns white; the tile tints so the circle keeps its edge.
+   A literal, not var(--blue-pale): the dark theme turns that token navy, and the
+   hero (like .btn-primary) keeps the same colours in both themes. */
 .btn-portal:hover .portal-mark{background:#EEF2FF;}
 /* Interaction (Emil Kowalski review): named properties instead of `all`, a
    quick press, and no sticky white "hover" after a tap on touch screens. */
@@ -541,19 +546,35 @@ html.a11y-hide-images .hero-poster{
 }
 @media (prefers-reduced-motion:reduce){.btn-portal:active{transform:none;}}
 .btn-portal .portal-mark i{width:7px;height:7px;border-radius:2px;}
-.btn-portal .portal-mark i:nth-child(1){background:#d9502f;}
-.btn-portal .portal-mark i:nth-child(2){background:#e29a1f;}
-.btn-portal .portal-mark i:nth-child(3){background:#b8875f;}
-.btn-portal .portal-mark i:nth-child(4){background:#6f9a35;}
-.btn-portal .portal-mark i:nth-child(5){background:#16857f;}
-.btn-portal .portal-mark i:nth-child(6){background:#2f6fc4;}
-.btn-portal .portal-mark i:nth-child(7){background:#1d3480;}
-.btn-portal .portal-mark i:nth-child(8){background:#7a46a6;}
-.btn-portal .portal-mark i:nth-child(9){background:#c23d78;}
-.hero-cta .btn-portal{flex-basis:100%;max-width:max-content;}
+.btn-portal .portal-mark i:nth-child(1){background:var(--ai4ai-1);}
+.btn-portal .portal-mark i:nth-child(2){background:var(--ai4ai-2);}
+.btn-portal .portal-mark i:nth-child(3){background:var(--ai4ai-3);}
+.btn-portal .portal-mark i:nth-child(4){background:var(--ai4ai-4);}
+.btn-portal .portal-mark i:nth-child(5){background:var(--ai4ai-5);}
+.btn-portal .portal-mark i:nth-child(6){background:var(--ai4ai-6);}
+.btn-portal .portal-mark i:nth-child(7){background:var(--ai4ai-7);}
+.btn-portal .portal-mark i:nth-child(8){background:var(--ai4ai-8);}
+.btn-portal .portal-mark i:nth-child(9){background:var(--ai4ai-9);}
+/* Row 1: the portal; row 2: the two outlined actions; then "Learn More", which
+   scrolls to About Us (the AI Unit), so it stays last and apart from the portal. */
+.hero-cta .btn-ghost{padding-left:22px;padding-right:22px;}
 .hero-cta .btn-ghost{gap:8px;}
 @media(max-width:480px){.btn-portal{gap:10px;padding-right:20px;font-size:.92rem;}}
-.hero-cta .btn-portal:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+/* White focus ring for every hero control: the site's blue ring is too faint on
+   the dark video (about 2.8:1, below the 3:1 that WCAG 1.4.11 asks for). */
+.hero-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+/* "Learn More" scrolls to About Us (#about-combined): it is about the AI Unit as
+   a whole, so it is a quiet text link after the actions, not a fourth button. */
+.hero-cta{align-items:center;}
+.hero-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
+    color:#fff;font-weight:500;font-size:.9rem;
+    text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);
+    text-underline-offset:4px;text-decoration-thickness:1.5px;
+    transition:text-decoration-color var(--trans);
+}
+.hero-link:hover{text-decoration-color:#fff;}
+.hero-cta .btn-ghost svg{flex-shrink:0;}
 
 /* ─── Back to homepage ───
    A quiet, light-surface counterpart to .btn-ghost (which is white-on-dark for

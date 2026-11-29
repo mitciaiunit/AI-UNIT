@@ -596,9 +596,19 @@ document.querySelectorAll('[data-scroll]').forEach(el=>{
   el.addEventListener('click',e=>{
     e.preventDefault();
     const target=document.getElementById(el.dataset.scroll);
-    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-    // No focus return: the user is being sent to a section, so pulling focus
-    // back up to the hamburger would undo the navigation they just asked for.
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      // Move keyboard and screen-reader focus with the scroll. Without this,
+      // focus stayed on the link (e.g. hero "Learn More"), so the next Tab
+      // went to whatever followed the link instead of into the section.
+      // The section's heading takes focus; tabindex=-1 lets it be focused by
+      // script without adding it to the Tab order.
+      const heading=target.querySelector('h1,h2')||target;
+      if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');
+      heading.focus({preventScroll:true});
+    }
+    // No focus return to the hamburger: the user is being sent to a section,
+    // and pulling focus back up would undo the navigation they asked for.
     closeMobileMenu(false);
   });
 });

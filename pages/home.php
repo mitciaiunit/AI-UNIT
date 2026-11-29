@@ -15,9 +15,9 @@ $isHome = true;
       <p class="hero-subtitle" data-i18n="hero_subtitle">Welcome to the AI Unit - your guide to how artificial intelligence is making public services smarter, faster, and fairer for every citizen.</p>
       <div class="hero-cta">
         <a href="<?= e(url('ai4ai')) ?>" class="btn-primary btn-portal"><span class="portal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="hero_cta_portal">National AI Learning Portal</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a href="https://aimarketplace.govmu.org/" class="btn-ghost" target="_blank" rel="noopener"><span data-i18n="hero_cta_marketplace">Explore Regional AI Marketplace</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a href="<?= e(url('ai-lab')) ?>" class="btn-white"><span data-i18n="hero_cta_ailab">Book an AI Lab session</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a href="#about-combined" class="btn-ghost" data-scroll="about-combined" data-i18n="hero_cta_learn">Learn More</a>
+        <a href="https://aimarketplace.govmu.org/" class="btn-ghost" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_cta_marketplace">Explore Regional AI Marketplace</span> <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="<?= e(url('ai-lab')) ?>" class="btn-ghost"><span data-i18n="hero_cta_ailab">Book an AI Lab session</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
+        <a href="#about-combined" class="hero-link" data-scroll="about-combined" data-i18n="hero_cta_learn">Learn More</a>
       </div>
     </div>
   </div>
