@@ -191,6 +191,21 @@
     }
   },
   "groups": {
+    "foundation-courses": {
+      "picks": [
+        "foundation"
+      ],
+      "label": {
+        "en": "National Foundation AI Courses",
+        "fr": "National Foundation AI Courses",
+        "km": "National Foundation AI Courses"
+      },
+      "who": {
+        "en": "everyone starting out in AI",
+        "fr": "toute personne qui débute en IA",
+        "km": "tou dimounn ki pe koumans dan IA"
+      }
+    },
     "primary": {
       "picks": [
         "discovering",
