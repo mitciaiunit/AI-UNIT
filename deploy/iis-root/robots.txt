@@ -1,0 +1,9 @@
+# aim.govmu.org - rules for search engines.
+# Served at the host root (https://aim.govmu.org/robots.txt), outside the /aim/
+# application, so it is placed by the release kit, not by an app deploy.
+# Source: deploy/iis-root/robots.txt in https://github.com/mitciaiunit/AI-UNIT
+
+User-agent: *
+Disallow: /aim/admin
+
+Sitemap: https://aim.govmu.org/aim/sitemap.xml
