@@ -191,22 +191,6 @@
     }
   },
   "groups": {
-    "pre-primary": {
-      "picks": [
-        "discovering",
-        "educators"
-      ],
-      "label": {
-        "en": "Pre-primary",
-        "fr": "Préprimaire",
-        "km": "Pre-primer"
-      },
-      "who": {
-        "en": "pre-primary learners",
-        "fr": "les élèves du préprimaire",
-        "km": "bann zanfan dan pre-primer"
-      }
-    },
     "primary": {
       "picks": [
         "discovering",
