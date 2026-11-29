@@ -13,7 +13,7 @@ const ASSET_BASE = AI_UNIT_CONFIG.assetBase || '/assets';
 // Translation Data - English only
 const translations = {
   en: {
-    nav_action: "AI in Action", nav_framework: "Framework", nav_about: "About Us", nav_contact: "Contact Us", nav_ailab: "AI Lab", nav_highlights: "Highlights", nav_marketplace: "AI Marketplace", accessibility: "Accessibility",
+    nav_action: "AI in Action", nav_framework: "Framework", nav_about: "About Us", nav_contact: "Contact Us", nav_ailab: "AI Lab", nav_highlights: "Highlights", nav_marketplace: "AI Marketplace", nav_portal: "National AI Learning Portal", accessibility: "Accessibility",
     hero_title_prefix: "Where", hero_title_suffix: "Meets Impact", hero_subtitle: "Welcome to the AI Unit - your guide to how artificial intelligence is making public services smarter, faster, and fairer for every citizen.",
     hero_cta_portal: "National AI Learning Portal", hero_cta_marketplace: "Explore Regional AI Marketplace", hero_cta_learn: "Learn More", hero_cta_ailab: "Book an AI Lab session", badge_fair: "FAIR Guidelines", badge_ai4all: "AI4ALL Inclusion", badge_marketplace: "AI Marketplace", badge_smart: "Smart Services", badge_ppp: "PPP Adoption", badge_privacy: "Data Privacy",
     ailab_eyebrow: "AI Unit Facility", ailab_title1: "Explore the", ailab_title2: "AI Lab",

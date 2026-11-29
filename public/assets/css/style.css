@@ -508,73 +508,31 @@ html.a11y-hide-images .hero-poster{
     color:#fff;
 }
 
-/* ─── National AI Learning Portal (hero) ───
-   The hero's lead action: .btn-primary's blue, made larger, with the AI4AI
-   cube as a mark. The nine colours sit on a white tile because two of them
-   (#1D3480, #2F6FC4) would vanish against the blue. White focus ring: the
-   site's blue ring cannot be seen on the dark hero video. */
-.btn-portal{
-    gap:12px;
-    padding:7px 26px 7px 7px;
-    font-size:1rem;
-    font-weight:700;
-}
-.btn-portal .portal-mark{
-    display:grid;
-    grid-template-columns:repeat(3,7px);
-    gap:2px;
-    padding:5.5px;
-    background:#fff;
-    border-radius:50%;
-    flex-shrink:0;
-    transition:background-color var(--trans);
-}
-/* On hover .btn-primary turns white; the tile tints so the circle keeps its edge.
-   A literal, not var(--blue-pale): the dark theme turns that token navy, and the
-   hero (like .btn-primary) keeps the same colours in both themes. */
-.btn-portal:hover .portal-mark{background:#EEF2FF;}
+/* ─── Hero actions ───
+   Order agreed with Ruben (29 Nov 2026): the National AI Learning Portal
+   (solid blue, .btn-primary), Book an AI Lab session (.btn-white), the Regional
+   AI Marketplace (the blue gradient of its own site), Learn More (.btn-ghost).
+   The Marketplace site's gradient also runs to #3B82F6, where white text is
+   only about 3.7:1; the two darker stops keep 5.2-6.7:1 (WCAG AA). */
+.btn-portal{font-weight:700;}
+.btn-marketplace{background:linear-gradient(135deg,#2563EB,#1D4ED8);border-color:#1D4ED8;}
+.btn-marketplace:hover{background:#fff;border-color:#fff;color:#1D4ED8;}
+.btn-marketplace svg{flex-shrink:0;}
 /* Interaction (Emil Kowalski review): named properties instead of `all`, a
    quick press, and no sticky white "hover" after a tap on touch screens. */
-.btn-portal{
+.btn-portal,.btn-marketplace{
     transition:background-color var(--trans),color var(--trans),border-color var(--trans),
                box-shadow var(--trans),transform 160ms cubic-bezier(0.23,1,0.32,1);
 }
-.btn-portal:active{transform:scale(0.97);}
+.btn-portal:active,.btn-marketplace:active{transform:scale(0.97);}
 @media (hover:none){
-    .btn-portal:hover{background:#2554C7;color:#fff;transform:none;}
-    .btn-portal:hover .portal-mark{background:#fff;}
+    .btn-portal:hover{background:#2554C7;border-color:#2554C7;color:#fff;transform:none;}
+    .btn-marketplace:hover{background:linear-gradient(135deg,#2563EB,#1D4ED8);border-color:#1D4ED8;color:#fff;transform:none;}
 }
-@media (prefers-reduced-motion:reduce){.btn-portal:active{transform:none;}}
-.btn-portal .portal-mark i{width:7px;height:7px;border-radius:2px;}
-.btn-portal .portal-mark i:nth-child(1){background:var(--ai4ai-1);}
-.btn-portal .portal-mark i:nth-child(2){background:var(--ai4ai-2);}
-.btn-portal .portal-mark i:nth-child(3){background:var(--ai4ai-3);}
-.btn-portal .portal-mark i:nth-child(4){background:var(--ai4ai-4);}
-.btn-portal .portal-mark i:nth-child(5){background:var(--ai4ai-5);}
-.btn-portal .portal-mark i:nth-child(6){background:var(--ai4ai-6);}
-.btn-portal .portal-mark i:nth-child(7){background:var(--ai4ai-7);}
-.btn-portal .portal-mark i:nth-child(8){background:var(--ai4ai-8);}
-.btn-portal .portal-mark i:nth-child(9){background:var(--ai4ai-9);}
-/* Row 1: the portal; row 2: the two outlined actions; then "Learn More", which
-   scrolls to About Us (the AI Unit), so it stays last and apart from the portal. */
-.hero-cta .btn-ghost{padding-left:22px;padding-right:22px;}
-.hero-cta .btn-ghost{gap:8px;}
-@media(max-width:480px){.btn-portal{gap:10px;padding-right:20px;font-size:.92rem;}}
+@media (prefers-reduced-motion:reduce){.btn-portal:active,.btn-marketplace:active{transform:none;}}
 /* White focus ring for every hero control: the site's blue ring is too faint on
    the dark video (about 2.8:1, below the 3:1 that WCAG 1.4.11 asks for). */
 .hero-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-/* "Learn More" scrolls to About Us (#about-combined): it is about the AI Unit as
-   a whole, so it is a quiet text link after the actions, not a fourth button. */
-.hero-cta{align-items:center;}
-.hero-link{
-    display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
-    color:#fff;font-weight:500;font-size:.9rem;
-    text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);
-    text-underline-offset:4px;text-decoration-thickness:1.5px;
-    transition:text-decoration-color var(--trans);
-}
-.hero-link:hover{text-decoration-color:#fff;}
-.hero-cta .btn-ghost svg{flex-shrink:0;}
 
 /* ─── Back to homepage ───
    A quiet, light-surface counterpart to .btn-ghost (which is white-on-dark for
@@ -1894,7 +1852,7 @@ html.a11y-hide-images .hero-poster{
    Colour is .btn-primary's, so the header button and the hero CTA read as one
    destination. min-height:44px keeps it clear of the waived small-target list
    rather than adding a new entry to it. */
-.nav-marketplace,.nav-book-lab{
+.nav-portal,.nav-book-lab{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:44px;padding:0 16px;
   color:#fff;border:1px solid transparent;
@@ -1904,12 +1862,12 @@ html.a11y-hide-images .hero-poster{
   box-shadow:var(--shadow-sm);
   transition:all var(--trans);
 }
-.nav-marketplace{background:#2554C7;border-color:#2554C7;}
+.nav-portal{background:#2554C7;border-color:#2554C7;}
 .nav-book-lab{background:linear-gradient(115deg,#174481,#0b6276);}
 .nav-book-lab:hover{background:linear-gradient(115deg,#10346b,#084f60);box-shadow:var(--shadow-md);}
-.nav-marketplace:hover{background:#1c44a8;border-color:#1c44a8;transform:translateY(-1px);box-shadow:var(--shadow-md);}
-.nav-marketplace svg,.nav-book-lab svg{flex-shrink:0;}
-.nav-marketplace:focus-visible,.nav-book-lab:focus-visible{outline:3px solid var(--blue-mid);outline-offset:2px;}
+.nav-portal:hover{background:#1c44a8;border-color:#1c44a8;transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.nav-portal svg,.nav-book-lab svg{flex-shrink:0;}
+.nav-portal:focus-visible,.nav-book-lab:focus-visible{outline:3px solid var(--blue-mid);outline-offset:2px;}
 
 /* The Simple language toggle was removed from the site; its own rules above
    are now unused. Left in place so the control can be reinstated intact. */
@@ -1917,7 +1875,7 @@ html.a11y-hide-images .hero-poster{
 @media(max-width:480px){
   /* Narrow phones: the bar is now logo + AI Marketplace + accessibility +
      hamburger. Moving Simple language into the menu is what buys the room. */
-  .nav-marketplace,.nav-book-lab{padding:0 12px;font-size:0.76rem;gap:5px;}
+  .nav-portal,.nav-book-lab{padding:0 12px;font-size:0.76rem;gap:5px;}
 }
 
 @media(max-width:400px){
@@ -1927,7 +1885,7 @@ html.a11y-hide-images .hero-poster{
 
 @media(max-width:360px){
   .nav-right{gap:4px;}
-  .nav-marketplace{padding-inline:8px;}
+  .nav-portal{padding-inline:8px;}
 }
 
 /* Practical booking details under the calendar (pages/ai-lab.php). h3 rather
@@ -1971,3 +1929,18 @@ html.a11y-hide-images .hero-poster{
    its own block, and left-aligned, so it reads as a description of the footage
    rather than running on from the caption sentence. */
 .lab-video-alt{display:block;margin-top:10px;font-size:.86rem;color:var(--text-3);text-align:left;}
+
+/* Header portal button: full name, or the short label where the full one
+   would not fit: 768-860px (it would touch the Ministry name), and on phones
+   under 375px and at 401-440px, where Book a lab still shows its text (it
+   would push Book a lab off screen). See includes/navbar.php. */
+.nav-portal-short{display:none;}
+@media (min-width:768px) and (max-width:860px),(min-width:401px) and (max-width:440px),(max-width:374px){
+  .nav-portal-full{display:none;}
+  .nav-portal-short{display:inline;}
+}
+
+/* Footer link to the Regional AI Marketplace: the outbound icon sits on the
+   text line. The marketplace left the header on 29 Nov 2026, so this is its
+   route from every page. */
+.footer-ext{display:inline-block;vertical-align:-1px;margin-left:2px;}

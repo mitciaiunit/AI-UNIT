@@ -50,26 +50,20 @@ $navTarget = static function (string $sectionId) use ($isHome): string {
       </a>
       <?php
       /**
-       * AI Marketplace: a persistent primary action, not a nav link.
+       * National AI Learning Portal: the header's primary action (Ruben,
+       * 29 Nov 2026). It replaced the AI Marketplace button, which still has
+       * routes from every page: the footer's Resources list and, on the home
+       * page, the hero button and the marketplace section.
        *
-       * Before this, the marketplace had exactly two entry points, both on the
-       * homepage - the hero CTA and the card block in the middle of the page.
-       * Anyone who scrolled past the hero, or who arrived on any other page,
-       * had no route to it at all. It is a separate site, so it carries the
-       * outbound icon, rel="noopener" and a spoken "opens in a new tab".
-       *
-       * Colour matches .btn-primary (the hero CTA) so both read as the same
-       * destination rather than two different offers.
+       * The full name is shown wherever it fits. Between 768px and 860px it
+       * would touch the Ministry name, and on narrow phones (under 375px,
+       * and 401-440px) it would push Book a lab off screen, so the shorter "Learning Portal" is shown there. aria-label keeps the full name for screen readers
+       * at every width, and contains the visible text (WCAG 2.5.3).
        */
       ?>
-      <a href="https://aimarketplace.govmu.org/" class="nav-marketplace" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="nav_marketplace">AI Marketplace</span>
-        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-          <polyline points="15 3 21 3 21 9"/>
-          <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>
-        <span class="visually-hidden">(opens in a new tab)</span>
+      <a href="<?= e(url('ai4ai')) ?>" class="nav-portal" target="_self" aria-label="National AI Learning Portal"<?= $navCurrent === 'ai4ai' ? ' aria-current="page"' : '' ?>>
+        <span class="nav-portal-full" data-i18n="nav_portal">National AI Learning Portal</span>
+        <span class="nav-portal-short">Learning Portal</span>
       </a>
       <button class="hamburger" id="hamburger" aria-controls="navLinks" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
