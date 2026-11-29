@@ -191,20 +191,19 @@
     }
   },
   "groups": {
-    "pre-primary": {
+    "foundation-courses": {
       "picks": [
-        "discovering",
-        "educators"
+        "foundation"
       ],
       "label": {
-        "en": "Pre-primary",
-        "fr": "Préprimaire",
-        "km": "Pre-primer"
+        "en": "National Foundation AI Courses",
+        "fr": "National Foundation AI Courses",
+        "km": "National Foundation AI Courses"
       },
       "who": {
-        "en": "pre-primary learners",
-        "fr": "les élèves du préprimaire",
-        "km": "bann zanfan dan pre-primer"
+        "en": "everyone starting out in AI",
+        "fr": "toute personne qui débute en IA",
+        "km": "tou dimounn ki pe koumans dan IA"
       }
     },
     "primary": {
