@@ -512,7 +512,7 @@ html.a11y-hide-images .hero-poster{
    site's blue ring cannot be seen on the dark hero video. */
 .btn-portal{
     gap:12px;
-    padding:9px 26px 9px 9px;
+    padding:7px 26px 7px 7px;
     font-size:1rem;
     font-weight:700;
 }
@@ -520,11 +520,26 @@ html.a11y-hide-images .hero-poster{
     display:grid;
     grid-template-columns:repeat(3,7px);
     gap:2px;
-    padding:7px;
+    padding:5.5px;
     background:#fff;
     border-radius:50%;
     flex-shrink:0;
+    transition:background-color var(--trans);
 }
+/* On hover .btn-primary turns white; the tile tints so the circle keeps its edge. */
+.btn-portal:hover .portal-mark{background:#EEF2FF;}
+/* Interaction (Emil Kowalski review): named properties instead of `all`, a
+   quick press, and no sticky white "hover" after a tap on touch screens. */
+.btn-portal{
+    transition:background-color var(--trans),color var(--trans),border-color var(--trans),
+               box-shadow var(--trans),transform 160ms cubic-bezier(0.23,1,0.32,1);
+}
+.btn-portal:active{transform:scale(0.97);}
+@media (hover:none){
+    .btn-portal:hover{background:#2554C7;color:#fff;transform:none;}
+    .btn-portal:hover .portal-mark{background:#fff;}
+}
+@media (prefers-reduced-motion:reduce){.btn-portal:active{transform:none;}}
 .btn-portal .portal-mark i{width:7px;height:7px;border-radius:2px;}
 .btn-portal .portal-mark i:nth-child(1){background:#d9502f;}
 .btn-portal .portal-mark i:nth-child(2){background:#e29a1f;}
