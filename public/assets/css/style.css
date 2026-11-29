@@ -505,6 +505,41 @@ html.a11y-hide-images .hero-poster{
     color:#fff;
 }
 
+/* ─── National AI Learning Portal (hero) ───
+   The hero's lead action: .btn-primary's blue, made larger, with the AI4AI
+   cube as a mark. The nine colours sit on a white tile because two of them
+   (#1D3480, #2F6FC4) would vanish against the blue. White focus ring: the
+   site's blue ring cannot be seen on the dark hero video. */
+.btn-portal{
+    gap:12px;
+    padding:9px 26px 9px 9px;
+    font-size:1rem;
+    font-weight:700;
+}
+.btn-portal .portal-mark{
+    display:grid;
+    grid-template-columns:repeat(3,7px);
+    gap:2px;
+    padding:7px;
+    background:#fff;
+    border-radius:50%;
+    flex-shrink:0;
+}
+.btn-portal .portal-mark i{width:7px;height:7px;border-radius:2px;}
+.btn-portal .portal-mark i:nth-child(1){background:#d9502f;}
+.btn-portal .portal-mark i:nth-child(2){background:#e29a1f;}
+.btn-portal .portal-mark i:nth-child(3){background:#b8875f;}
+.btn-portal .portal-mark i:nth-child(4){background:#6f9a35;}
+.btn-portal .portal-mark i:nth-child(5){background:#16857f;}
+.btn-portal .portal-mark i:nth-child(6){background:#2f6fc4;}
+.btn-portal .portal-mark i:nth-child(7){background:#1d3480;}
+.btn-portal .portal-mark i:nth-child(8){background:#7a46a6;}
+.btn-portal .portal-mark i:nth-child(9){background:#c23d78;}
+.hero-cta .btn-portal{flex-basis:100%;max-width:max-content;}
+.hero-cta .btn-ghost{gap:8px;}
+@media(max-width:480px){.btn-portal{gap:10px;padding-right:20px;font-size:.92rem;}}
+.hero-cta .btn-portal:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+
 /* ─── Back to homepage ───
    A quiet, light-surface counterpart to .btn-ghost (which is white-on-dark for
    the homepage's video hero and unreadable on a white page).

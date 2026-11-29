@@ -14,7 +14,8 @@ $isHome = true;
       <h1 class="hero-title" id="hero-title"><span data-i18n="hero_title_prefix">Where</span> <em>Intelligence</em> <span data-i18n="hero_title_suffix">Meets Impact</span></h1>
       <p class="hero-subtitle" data-i18n="hero_subtitle">Welcome to the AI Unit - your guide to how artificial intelligence is making public services smarter, faster, and fairer for every citizen.</p>
       <div class="hero-cta">
-        <a href="https://aimarketplace.govmu.org/" class="btn-primary" target="_blank" rel="noopener"><span data-i18n="hero_cta_marketplace">Explore Regional AI Marketplace</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
+        <a href="<?= e(url('ai4ai')) ?>" class="btn-primary btn-portal"><span class="portal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="hero_cta_portal">National AI Learning Portal</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
+        <a href="https://aimarketplace.govmu.org/" class="btn-ghost" target="_blank" rel="noopener"><span data-i18n="hero_cta_marketplace">Explore Regional AI Marketplace</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
         <a href="<?= e(url('ai-lab')) ?>" class="btn-white"><span data-i18n="hero_cta_ailab">Book an AI Lab session</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
         <a href="#about-combined" class="btn-ghost" data-scroll="about-combined" data-i18n="hero_cta_learn">Learn More</a>
       </div>
