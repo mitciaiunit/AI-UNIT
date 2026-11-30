@@ -173,3 +173,32 @@
     save(light ? 'light' : 'dark');
   });
 })();
+
+// Springboard registration video guide: click-to-load so the 14 MB MP4 is
+// fetched only when a visitor plays it (and never blocks PHP's single-threaded
+// dev server during initial page load).
+(() => {
+  const wrap = document.getElementById('ai4ai-guide-video');
+  const video = wrap && wrap.querySelector('video');
+  const playBtn = document.getElementById('ai4ai-guide-play');
+  if (!wrap || !video || !playBtn) return;
+
+  function startGuide() {
+    // Kreol captions are burned into the video (open captions), so no <track> is added:
+    // a default track would show the same words twice.
+    if (!video.src && video.dataset.src) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+    playBtn.hidden = true;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    video.focus();
+  }
+
+  playBtn.addEventListener('click', startGuide);
+  video.addEventListener('play', () => {
+    if (!video.src && video.dataset.src) startGuide();
+    else playBtn.hidden = true;
+  });
+})();
