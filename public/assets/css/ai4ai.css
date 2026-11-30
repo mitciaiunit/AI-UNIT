@@ -229,10 +229,57 @@
 }
 .ai4ai-reset:active { transform: scale(.97); }
 .ai4ai-reset[hidden] { display: none; }
-.ai4ai-signin { display: flex; align-items: center; gap: .9rem; margin-top: 1.5rem; color: var(--muted); font-size: .925rem; }
-.ai4ai-signin img { width: 92px; height: auto; flex: none; background: #fff; border-radius: 6px; padding: 2px 4px; }
+.ai4ai-signin-card {
+  margin-top: 1.5rem; padding: 1.1rem; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.ai4ai-signin { display: flex; align-items: flex-start; gap: .85rem; color: var(--muted); font-size: .925rem; }
+.ai4ai-signin img { width: 92px; height: auto; flex: none; background: #fff; border-radius: 6px; padding: 2px 4px; border: 1px solid var(--line); }
 .ai4ai-course-lang { display: block; margin-top: .35rem; color: var(--ink); font-weight: 600; }
 .ai4ai-course-lang[hidden] { display: none; }
+
+/* Inline step-by-step registration video inside .ai4ai-signin-card */
+.ai4ai-guide { margin-top: .95rem; padding-top: .95rem; border-top: 1px solid var(--line); }
+.ai4ai-guide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .65rem; margin-bottom: .65rem; }
+.ai4ai .ai4ai-guide-title { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.ai4ai-guide-icon {
+  width: 1.35rem; height: 1.35rem; border-radius: 50%; flex: none;
+  display: inline-grid; place-items: center;
+  background: var(--wash); color: var(--blue);
+}
+.ai4ai-guide-badge {
+  display: inline-flex; align-items: center; padding: .15rem .55rem; border-radius: 999px;
+  background: var(--wash); color: var(--blue); font-size: .875rem; font-weight: 600; white-space: nowrap;
+}
+.ai4ai-guide-video {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px;
+  overflow: hidden; background: #0c1527; border: 1px solid var(--line); line-height: 0;
+}
+.ai4ai-guide-video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0c1527; }
+.ai4ai-guide-play {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 44px;
+  display: flex; align-items: flex-end; justify-content: flex-start; gap: .65rem;
+  padding: .85rem 1rem; border: 0; border-radius: 10px;
+  background: linear-gradient(180deg, rgba(10, 15, 28, .08) 0%, rgba(10, 15, 28, .75) 100%);
+  color: #fff; font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer;
+  text-align: left; line-height: 1.25;
+  transition: background-color 180ms ease;
+}
+.ai4ai-guide-play[hidden] { display: none; }
+.ai4ai-guide-play-circle {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  display: inline-grid; place-items: center;
+  background: var(--mint); color: #0d1b3e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ai4ai-guide-play:hover .ai4ai-guide-play-circle { transform: scale(1.06); background: #d3f6f0; }
+}
+.ai4ai-guide-play:active .ai4ai-guide-play-circle { transform: scale(.96); }
+.ai4ai-guide-play-label { text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.ai4ai .ai4ai-guide-caption { margin-top: .55rem; font-size: .875rem; color: var(--ink-2); line-height: 1.45; }
 
 /* ---------- Course list ---------- */
 .ai4ai-courses {

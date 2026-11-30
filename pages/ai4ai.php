@@ -105,11 +105,36 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
         <p class="ai4ai-section-intro" data-t="intro"><?= e($t('intro')) ?></p>
         <p class="ai4ai-status" id="ai4ai-status" role="status" aria-live="polite"><?= e($group !== '' ? $t('status_for', ['who' => $who]) : $t('status_all')) ?></p>
         <a class="ai4ai-reset" id="ai4ai-reset" href="<?= e(url('ai4ai') . ($lang !== $defaultLang ? '?lang=' . $lang : '')) ?>#ai4ai-courses" data-t="reset"<?= $group === '' ? ' hidden' : '' ?>><?= e($t('reset')) ?></a>
-        <p class="ai4ai-signin">
-          <img src="<?= e(asset('images/ai4ai/infosys.svg')) ?>" alt="Infosys Springboard" width="92" height="30">
-          <span><span data-t="signin"><?= e($t('signin')) ?></span>
-          <strong class="ai4ai-course-lang" id="ai4ai-course-lang"<?= $t('course_lang') === '' ? ' hidden' : '' ?>><?= e($t('course_lang')) ?></strong></span>
-        </p>
+        <div class="ai4ai-signin-card">
+          <p class="ai4ai-signin">
+            <img src="<?= e(asset('images/ai4ai/infosys.svg')) ?>" alt="Infosys Springboard" width="92" height="30">
+            <span><span data-t="signin"><?= e($t('signin')) ?></span>
+            <strong class="ai4ai-course-lang" id="ai4ai-course-lang"<?= $t('course_lang') === '' ? ' hidden' : '' ?>><?= e($t('course_lang')) ?></strong></span>
+          </p>
+          <div class="ai4ai-guide">
+            <div class="ai4ai-guide-head">
+              <p class="ai4ai-guide-title">
+                <span class="ai4ai-guide-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" focusable="false"><polygon points="4 2.5 13.5 8 4 13.5 4 2.5"/></svg></span>
+                <span data-t="guide_title"><?= e($t('guide_title')) ?></span>
+              </p>
+              <span class="ai4ai-guide-badge" data-t="guide_badge"><?= e($t('guide_badge')) ?></span>
+            </div>
+            <div class="ai4ai-guide-video" id="ai4ai-guide-video">
+              <video controls preload="none" playsinline
+                     poster="<?= e(asset('images/ai4ai/springboard-guide-poster.webp')) ?>"
+                     aria-label="<?= e($t('guide_aria')) ?>" data-t-aria="guide_aria"
+                     data-src="<?= e(asset('video/ai4ai-springboard-guide.mp4')) ?>">
+              </video>
+              <button type="button" class="ai4ai-guide-play" id="ai4ai-guide-play" aria-label="<?= e($t('guide_aria')) ?>" data-t-aria="guide_aria">
+                <span class="ai4ai-guide-play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><polygon points="7 5 19 12 7 19 7 5"/></svg>
+                </span>
+                <span class="ai4ai-guide-play-label" data-t="guide_play"><?= e($t('guide_play')) ?></span>
+              </button>
+            </div>
+            <p class="ai4ai-guide-caption" data-t="guide_caption"><?= e($t('guide_caption')) ?></p>
+          </div>
+        </div>
       </div>
       <div class="ai4ai-results" id="ai4ai-results">
         <div class="ai4ai-group">

@@ -476,6 +476,31 @@
       "fr": "Les cours sur Infosys Springboard sont actuellement en anglais.",
       "km": "Pou le moman, bann kour lor Infosys Springboard zot an angle."
     },
+    "guide_title": {
+      "en": "Video guide: How to create your free account",
+      "fr": "Guide vidéo : Comment créer votre compte gratuit",
+      "km": "Gid video: Kouma kree ou kont gratis"
+    },
+    "guide_badge": {
+      "en": "3 min · Step by step",
+      "fr": "3 min · Étape par étape",
+      "km": "3 min · Etap par etap"
+    },
+    "guide_caption": {
+      "en": "Watch how to register on Infosys Springboard and open your first AI4AI course.",
+      "fr": "Suivez chaque étape pour créer votre compte gratuit Infosys Springboard et accéder aux cours AI4AI.",
+      "km": "Swiv bann etap pou kree ou kont gratis lor Infosys Springboard ek ouver ou premie kour AI4AI."
+    },
+    "guide_play": {
+      "en": "Watch the registration guide",
+      "fr": "Regarder le guide d’inscription",
+      "km": "Get gid linskripsion"
+    },
+    "guide_aria": {
+      "en": "Step-by-step video guide: How to register on Infosys Springboard",
+      "fr": "Guide vidéo étape par étape : Comment s'inscrire sur Infosys Springboard",
+      "km": "Gid video etap par etap: Kouma inskri lor Infosys Springboard"
+    },
     "g_start": {
       "en": "Take your first step",
       "fr": "Commencez dès aujourd’hui",
