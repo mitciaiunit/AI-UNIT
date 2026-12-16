@@ -371,6 +371,8 @@
   justify-self: start; min-height: 44px; margin: .7rem 0 .25rem; padding: .7rem 1.15rem;
   border: 0; border-radius: 8px; background: #14264a; color: #fff; font: inherit; font-weight: 650; cursor: pointer;
 }
+.ai4ai-intake .google-declaration { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin-top: .5rem; cursor: pointer; }
+.ai4ai-intake .google-declaration input { flex: none; width: 1.25rem; height: 1.25rem; min-height: 0; padding: 0; accent-color: var(--blue); }
 .ai4ai-intake [hidden] { display: none; }
 .ai4ai-intake [role="status"] { margin-top: .5rem; font-weight: 600; }
 

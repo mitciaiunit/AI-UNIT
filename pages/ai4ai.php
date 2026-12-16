@@ -176,6 +176,7 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
             <label for="google-email" data-t="google_email"><?= e($t('google_email')) ?></label>
             <input id="google-email" type="email" autocomplete="email" required maxlength="254" aria-describedby="google-email-hint">
             <p class="ai4ai-intake-hint" id="google-email-hint" data-t="google_hint"><?= e($t('google_hint')) ?></p>
+            <label class="google-declaration"><input id="google-citizen" type="checkbox" required><span data-t="google_citizen"><?= e($t('google_citizen')) ?></span></label>
             <button type="button" id="google-review" hidden data-t="google_review"><?= e($t('google_review')) ?></button>
             <p class="ai4ai-intake-note" data-t="google_preview"><?= e($t('google_preview')) ?></p>
             <p id="google-status" role="status" hidden data-t="google_ready"><?= e($t('google_ready')) ?></p>

@@ -591,6 +591,11 @@
       "fr": "Indiquez l’adresse que vous souhaitez utiliser sur Coursera.",
       "km": "Met adres imel ki ou anvi servi lor Coursera."
     },
+    "google_citizen": {
+      "en": "I confirm that I am a citizen of the Republic of Mauritius.",
+      "fr": "Je confirme avoir la citoyenneté mauricienne.",
+      "km": "Mo konfirme ki mo enn sitwayen Repiblik Moris."
+    },
     "google_review": {
       "en": "Check my details",
       "fr": "Vérifier mes coordonnées",
