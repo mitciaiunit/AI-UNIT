@@ -349,6 +349,55 @@
 .ai4ai-partner h3 { font-size: 1.2rem; color: var(--ink); }
 .ai4ai-partner p { margin-top: .35rem; color: var(--ink-2); font-size: .95rem; max-width: 52ch; }
 .ai4ai-partner a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-top: .25rem; font-weight: 600; }
+
+/* Google invitation card uses the same colour tokens as the course finder. */
+.ai4ai-intake {
+  min-width: 0; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line);
+  border-top: 4px solid var(--teal); border-radius: 16px; background: var(--wash); color: var(--ink);
+  scroll-margin-top: 6rem;
+}
+.ai4ai-intake-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.ai4ai-intake h3 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.ai4ai-intake form { margin-top: 1.5rem; display: grid; gap: .45rem; }
+.ai4ai-intake label { font-weight: 650; }
+.ai4ai-intake form > label { margin-top: .65rem; }
+.ai4ai-intake form > label:first-of-type { margin-top: 0; }
+.ai4ai-req { color: #b42318; font-weight: 700; }
+.ai4ai-intake input:not([type="checkbox"]) {
+  width: 100%; min-width: 0; box-sizing: border-box; min-height: 46px;
+  padding: .65rem .8rem; border: 1px solid var(--control-border, #6b7892); border-radius: 8px;
+  background: var(--surface, Canvas); color: var(--ink); font: inherit;
+  transition: border-color 150ms ease;
+}
+.ai4ai-intake input:not([type="checkbox"]):hover { border-color: var(--ink); }
+.ai4ai-intake input[aria-invalid="true"] { border-color: #b42318; border-width: 2px; }
+.ai4ai-intake-hint, .ai4ai-intake-note { font-size: .9rem; color: var(--ink-2); }
+.ai4ai-field-error { font-size: .875rem; font-weight: 600; color: #b42318; }
+.ai4ai-intake-notice {
+  margin-top: .9rem; padding: .8rem 1rem; border-radius: 10px;
+  border: 1px solid transparent; font-size: .925rem; font-weight: 600;
+}
+.ai4ai-intake-notice--ok { background: #ecfdf3; border-color: #6ce9a6; color: #05603a; }
+.ai4ai-intake-notice--err { background: #fef3f2; border-color: #fda29b; color: #912018; }
+.ai4ai-intake button {
+  justify-self: start; min-height: 44px; margin: .7rem 0 .25rem; padding: .7rem 1.15rem;
+  border: 0; border-radius: 8px; background: #14264a; color: #fff; font: inherit; font-weight: 650; cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+.ai4ai-intake button:hover { background: #1f3768; }
+.ai4ai-intake button:active { transform: scale(.97); }
+.ai4ai-intake .google-declaration { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin-top: .5rem; cursor: pointer; }
+.ai4ai-intake .google-declaration input { flex: none; width: 1.25rem; height: 1.25rem; min-height: 0; padding: 0; accent-color: var(--blue); }
+.ai4ai-intake [hidden] { display: none; }
+
+html.a11y-mode-dark .ai4ai-req,
+html.a11y-mode-dark .ai4ai-field-error { color: #ff8a80; }
+html.a11y-mode-dark .ai4ai-intake input[aria-invalid="true"] { border-color: #ff8a80; }
+html.a11y-mode-dark .ai4ai-intake-notice--ok { background: #0f3d2c; border-color: #34d399; color: #d1fae5; }
+html.a11y-mode-dark .ai4ai-intake-notice--err { background: #3b1818; border-color: #f97066; color: #fee4e2; }
+html.a11y-mode-dark .ai4ai-intake button { background: var(--mint); color: #0d1b3e; }
+html.a11y-mode-dark .ai4ai-intake button:hover { background: #d3f6f0; }
+
 .ai4ai-soon {
   position: relative; overflow: hidden; isolation: isolate;
   padding: 1.75rem 1.5rem; border-radius: 14px; border: 1px dashed var(--border-2); background: var(--surface-2);

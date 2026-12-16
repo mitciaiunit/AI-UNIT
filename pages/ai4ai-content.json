@@ -23,13 +23,9 @@
   "programs": {
     "foundation": {
       "name": "National AI Literacy Foundation",
-      "length": "5h 9m",
-      "courses": [
-        "Introduction to Artificial Intelligence",
-        "Artificial Intelligence and Machine Learning",
-        "AI Fundamentals",
-        "Azure AI Fundamentals: AI Principles"
-      ],
+      "length": "≈ 4 h",
+      "courses": [],
+      "course_count": 8,
       "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014664171982290944954/overview",
       "blurb": {
         "en": "New to AI? Learn what it is, how it works and how to use it wisely.",
@@ -472,9 +468,9 @@
       "km": "Konekte lor Infosys Springboard ouswa kree enn kont gratis pou gagn akse bann kour."
     },
     "course_lang": {
-      "en": "",
-      "fr": "Les cours sur Infosys Springboard sont actuellement en anglais.",
-      "km": "Pou le moman, bann kour lor Infosys Springboard zot an angle."
+      "en": "All eight National Foundation AI courses are taught in Kreol Morisien. Each takes about 30 minutes. The other 11 Springboard pathways are taught in English.",
+      "fr": "Les huit cours du parcours National AI Literacy Foundation sont dispensés en créole mauricien. Comptez environ 30 minutes par cours. Les 11 autres parcours de Springboard sont en anglais.",
+      "km": "Toule wit kour dan National AI Literacy Foundation an Kreol Morisien. Sak kour pran apepre 30 minit. Bann kour dan 11 lezot parkour Springboard an angle."
     },
     "guide_title": {
       "en": "Video guide: How to create your free account",
@@ -570,6 +566,81 @@
       "en": "Explore the course on my.t",
       "fr": "Découvrir le cours sur my.t",
       "km": "Dekouver kour-la lor my.t"
+    },
+    "google_intro": {
+      "en": "Request an invitation to study on Coursera. If you receive a place, you can choose your course after joining.",
+      "fr": "Demandez une invitation pour étudier sur Coursera. Si une place vous est attribuée, vous pourrez choisir votre formation après votre inscription.",
+      "km": "Demann enn invitasion pou aprann lor Coursera. Si ou gagn enn plas, ou kapav swazir ou kour apre ki ou finn zwenn program-la."
+    },
+    "google_name": {
+      "en": "Full name",
+      "fr": "Nom complet",
+      "km": "Nom konple"
+    },
+    "google_email": {
+      "en": "Email address",
+      "fr": "Adresse e-mail",
+      "km": "Adres imel"
+    },
+    "google_hint": {
+      "en": "Use the email address you want to use on Coursera.",
+      "fr": "Indiquez l’adresse que vous souhaitez utiliser sur Coursera.",
+      "km": "Met adres imel ki ou anvi servi lor Coursera."
+    },
+    "google_citizen": {
+      "en": "I confirm that I am a citizen of the Republic of Mauritius.",
+      "fr": "Je confirme avoir la citoyenneté mauricienne.",
+      "km": "Mo konfirme ki mo enn sitwayen Repiblik Moris."
+    },
+    "google_submit": {
+      "en": "Request my invitation",
+      "fr": "Demander mon invitation",
+      "km": "Demann mo invitasion"
+    },
+    "google_terms": {
+      "en": "The AI Unit may ask you to verify your citizenship. If your declaration is false, the Ministry reserves the right to withdraw your sponsored licence.",
+      "fr": "L’Unité IA peut vous demander de justifier votre citoyenneté. En cas de fausse déclaration, le ministère se réserve le droit de retirer votre licence financée.",
+      "km": "AI Unit kapav demann ou enn prev ki ou enn sitwayen Moris. Si ou deklarasion fos, minister-la rezerv drwa pou retir ou lisans finanse."
+    },
+    "google_privacy": {
+      "en": "The AI Unit records your request and shares your name and email with Coursera if you are selected for an invitation.",
+      "fr": "L’Unité IA enregistre votre demande et transmet votre nom et votre adresse e-mail à Coursera si vous êtes retenu pour une invitation.",
+      "km": "AI Unit anrezistre ou demann. Si ou gagn enn invitasion, li partaz ou nom ek ou adres imel avek Coursera."
+    },
+    "google_received": {
+      "en": "Thank you. If a place is allocated to you, look for an invitation from Coursera in your email.",
+      "fr": "Merci. Si une place vous est attribuée, vous recevrez une invitation de Coursera par e-mail.",
+      "km": "Mersi. Si ou gagn enn plas, ou pou gagn enn invitasion Coursera par imel."
+    },
+    "google_invalid": {
+      "en": "Please check your name, email and declaration and submit the form again.",
+      "fr": "Vérifiez votre nom, votre adresse e-mail et votre déclaration, puis renvoyez le formulaire.",
+      "km": "Verifie ou nom, ou adres imel ek ou deklarasion, apre avoy form-la ankor."
+    },
+    "google_limited": {
+      "en": "Too many requests. Please try again in 15 minutes.",
+      "fr": "Trop de demandes. Réessayez dans 15 minutes.",
+      "km": "Ena tro boukou demann. Eseye ankor dan 15 minit."
+    },
+    "google_unavailable": {
+      "en": "We could not save your request. Please try again later.",
+      "fr": "Votre demande n’a pas pu être enregistrée. Veuillez réessayer plus tard.",
+      "km": "Nou pa finn kapav anrezistre ou demann. Eseye ankor pli tar."
+    },
+    "google_err_name": {
+      "en": "Please enter your full name.",
+      "fr": "Veuillez indiquer votre nom complet.",
+      "km": "Silvouple met ou nom konple."
+    },
+    "google_err_email": {
+      "en": "Please enter a valid email address.",
+      "fr": "Veuillez indiquer une adresse e-mail valide.",
+      "km": "Silvouple met enn adres imel ki valid."
+    },
+    "google_err_citizen": {
+      "en": "Please confirm that you are a citizen of the Republic of Mauritius.",
+      "fr": "Veuillez confirmer votre citoyenneté mauricienne.",
+      "km": "Silvouple konfirme ki ou enn sitwayen Repiblik Moris."
     },
     "soon_tag": {
       "en": "Coming soon",

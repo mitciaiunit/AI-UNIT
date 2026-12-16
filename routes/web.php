@@ -125,3 +125,9 @@ foreach ($legacyDocuments as $oldPath => $destination) {
         header('Location: ' . asset($destination));
     });
 }
+
+$router->post('/ai4ai/google-request', [\App\Controllers\GoogleRequestController::class, 'submit']);
+$router->get('/admin/google-requests', [\App\Controllers\Admin\GoogleRequestsController::class, 'index']);
+$router->post('/admin/google-requests/prepare', [\App\Controllers\Admin\GoogleRequestsController::class, 'prepare']);
+$router->post('/admin/google-requests/pool', [\App\Controllers\Admin\GoogleRequestsController::class, 'updatePool']);
+$router->get('/admin/google-requests/download', [\App\Controllers\Admin\GoogleRequestsController::class, 'download']);

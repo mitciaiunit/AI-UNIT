@@ -26,6 +26,10 @@ final class DashboardController extends AdminController
         $visibleCategories = array_filter($categories, static fn ($c): bool => $c->isVisible);
         $visibleImages = array_filter($images, static fn ($i): bool => $i->isVisible);
 
+        $googleSummary = GoogleRequestsController::permitted($user->username)
+            ? GoogleRequestsController::summary()
+            : null;
+
         $this->adminView('dashboard', [
             'title' => 'Dashboard',
             'section' => 'dashboard',
@@ -34,6 +38,7 @@ final class DashboardController extends AdminController
             'visibleCategoryCount' => count($visibleCategories),
             'imageCount' => count($images),
             'visibleImageCount' => count($visibleImages),
+            'googleSummary' => $googleSummary,
         ]);
     }
 }
