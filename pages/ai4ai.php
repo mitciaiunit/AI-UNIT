@@ -164,12 +164,22 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
             <a href="<?= e($ai4ai['aws']['url']) ?>" target="_blank" rel="noopener"><span data-t="aws_link"><?= e($t('aws_link')) ?></span><?= $newTab ?></a>
           </div>
         </li>
-        <li class="ai4ai-soon">
-          <?php /* Says only that more is coming: no partner is named anywhere in the page source before launch. */ ?>
-          <div class="ai4ai-soon-blur" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p class="ai4ai-soon-tag" data-t="soon_tag"><?= e($t('soon_tag')) ?></p>
-          <h3 data-t="soon_title"><?= e($t('soon_title')) ?></h3>
-          <p data-t="soon_text"><?= e($t('soon_text')) ?></p>
+        <li class="ai4ai-intake" id="google-invitation">
+          <header class="ai4ai-intake-head">
+            <div class="ai4ai-partner-logo"><img src="<?= e(asset('images/ai4ai/google.png')) ?>" alt="" width="64" height="38"></div>
+            <h3 lang="en">Google Career Certificates</h3>
+          </header>
+          <p data-t="google_intro"><?= e($t('google_intro')) ?></p>
+          <form id="google-request">
+            <label for="google-name" data-t="google_name"><?= e($t('google_name')) ?></label>
+            <input id="google-name" type="text" autocomplete="name" required maxlength="160">
+            <label for="google-email" data-t="google_email"><?= e($t('google_email')) ?></label>
+            <input id="google-email" type="email" autocomplete="email" required maxlength="254" aria-describedby="google-email-hint">
+            <p class="ai4ai-intake-hint" id="google-email-hint" data-t="google_hint"><?= e($t('google_hint')) ?></p>
+            <button type="button" id="google-review" hidden data-t="google_review"><?= e($t('google_review')) ?></button>
+            <p class="ai4ai-intake-note" data-t="google_preview"><?= e($t('google_preview')) ?></p>
+            <p id="google-status" role="status" hidden data-t="google_ready"><?= e($t('google_ready')) ?></p>
+          </form>
         </li>
       </ul>
     </div>

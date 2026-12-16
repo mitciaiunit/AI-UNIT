@@ -571,6 +571,41 @@
       "fr": "Découvrir le cours sur my.t",
       "km": "Dekouver kour-la lor my.t"
     },
+    "google_intro": {
+      "en": "Request an invitation to study on Coursera. If you receive a place, you can choose your course after joining.",
+      "fr": "Demandez une invitation pour étudier sur Coursera. Si une place vous est attribuée, vous pourrez choisir votre formation après votre inscription.",
+      "km": "Demann enn invitasion pou aprann lor Coursera. Si ou gagn enn plas, ou kapav swazir ou kour apre ki ou finn zwenn program-la."
+    },
+    "google_name": {
+      "en": "Full name",
+      "fr": "Nom complet",
+      "km": "Nom konple"
+    },
+    "google_email": {
+      "en": "Email address",
+      "fr": "Adresse e-mail",
+      "km": "Adres imel"
+    },
+    "google_hint": {
+      "en": "Use the email address you want to use on Coursera.",
+      "fr": "Indiquez l’adresse que vous souhaitez utiliser sur Coursera.",
+      "km": "Met adres imel ki ou anvi servi lor Coursera."
+    },
+    "google_review": {
+      "en": "Check my details",
+      "fr": "Vérifier mes coordonnées",
+      "km": "Verifie mo bann detay"
+    },
+    "google_preview": {
+      "en": "Design preview only. Your details stay in this browser and no request is sent.",
+      "fr": "Aperçu du formulaire. Vos coordonnées restent dans ce navigateur et aucune demande n’est envoyée.",
+      "km": "Sa form-la pou previzializasion. Ou bann detay res dan sa navigater-la ek okenn demann pa ale."
+    },
+    "google_ready": {
+      "en": "Your details are ready. No invitation has been requested in this preview.",
+      "fr": "Vos coordonnées sont prêtes. Aucune invitation n’a été demandée dans cet aperçu.",
+      "km": "Ou bann detay pare. Okenn demann invitasion pa finn ale dan sa previzializasion-la."
+    },
     "soon_tag": {
       "en": "Coming soon",
       "fr": "Bientôt",

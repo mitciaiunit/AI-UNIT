@@ -150,6 +150,24 @@
   else window.dispatchEvent(new CustomEvent('ai4ai-lang-changed', { detail: { lang } }));
 })();
 
+
+(() => {
+  const form = document.getElementById('google-request');
+  if (!form) return;
+  const review = document.getElementById('google-review');
+  const status = document.getElementById('google-status');
+  function checkDetails(event) {
+    event.preventDefault();
+    const name = document.getElementById('google-name');
+    name.value = name.value.trim();
+    status.hidden = !form.reportValidity();
+  }
+  form.addEventListener('submit', checkDetails);
+  review.type = 'submit';
+  review.hidden = false;
+  form.addEventListener('input', () => { status.hidden = true; });
+})();
+
 // Hero background switch: dark (default) or light, kept per browser.
 (() => {
   const intro = document.querySelector('.ai4ai-intro');
