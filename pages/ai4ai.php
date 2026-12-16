@@ -35,7 +35,8 @@ $rest = array_values(array_filter($ai4ai['order'], static fn ($k) => !in_array($
 
 $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab): string {
     $p = $P[$key];
-    $count = count($p['courses']) === 1 ? $t('one_course') : $t('n_courses', ['n' => (string) count($p['courses'])]);
+    $total = (int) ($p['course_count'] ?? count($p['courses']));
+    $count = $total === 1 ? $t('one_course') : $t('n_courses', ['n' => (string) $total]);
     return '<li class="ai4ai-row' . ($picked ? ' is-picked' : '') . '">'
         . '<div><h4 lang="en">' . e($p['name']) . '</h4><p>' . e($pick($p['blurb'])) . '</p></div>'
         . '<p class="ai4ai-meta">' . e($p['length']) . ' · ' . e($count) . ' · ' . e($t('free')) . '</p>'
@@ -166,24 +167,32 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
         </li>
         <li class="ai4ai-intake" id="google-invitation">
           <header class="ai4ai-intake-head">
-            <div class="ai4ai-partner-logo"><img src="<?= e(asset('images/ai4ai/google.png')) ?>" alt="" width="64" height="38"></div>
+            <div class="ai4ai-partner-logo"><img src="<?= e(asset('images/ai4ai/google.png')) ?>" alt="" role="presentation" width="64" height="38"></div>
             <h3 lang="en">Google Career Certificates</h3>
           </header>
           <p data-t="google_intro"><?= e($t('google_intro')) ?></p>
-          <?php $notice = $_SESSION['google_request_notice'] ?? null; unset($_SESSION['google_request_notice']); ?>
+          <?php
+          $notice = $_SESSION['google_request_notice'] ?? null;
+          $oldGoogle = $_SESSION['google_request_old'] ?? [];
+          unset($_SESSION['google_request_notice'], $_SESSION['google_request_old']);
+          ?>
           <?php if (is_string($notice) && isset($S[$notice])): ?>
-            <p role="status" data-t="<?= e($notice) ?>"><?= e($t($notice)) ?></p>
+            <?php $isOkNotice = $notice === 'google_received'; ?>
+            <p class="ai4ai-intake-notice <?= $isOkNotice ? 'ai4ai-intake-notice--ok' : 'ai4ai-intake-notice--err' ?>" role="<?= $isOkNotice ? 'status' : 'alert' ?>" data-t="<?= e($notice) ?>"><?= e($t($notice)) ?></p>
           <?php endif; ?>
           <form id="google-request" method="post" action="<?= e(url('ai4ai/google-request')) ?>">
             <input type="hidden" name="csrf_token" value="<?= e(\App\Core\Csrf::token()) ?>">
             <input type="hidden" id="google-lang" name="lang" value="<?= e($lang) ?>">
-            <span hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></span>
-            <label for="google-name" data-t="google_name"><?= e($t('google_name')) ?></label>
-            <input id="google-name" name="full_name" type="text" autocomplete="name" required maxlength="160">
-            <label for="google-email" data-t="google_email"><?= e($t('google_email')) ?></label>
-            <input id="google-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="google-email-hint">
+            <span hidden aria-hidden="true"><label for="google-website">Website</label><input id="google-website" name="website" type="text" tabindex="-1" autocomplete="off"></span>
+            <label for="google-name"><span data-t="google_name"><?= e($t('google_name')) ?></span> <span class="ai4ai-req" aria-hidden="true">*</span></label>
+            <input id="google-name" name="full_name" type="text" autocomplete="name" required maxlength="160" value="<?= e((string) ($oldGoogle['full_name'] ?? '')) ?>">
+            <p class="ai4ai-field-error" id="google-name-error" data-t="google_err_name" hidden><?= e($t('google_err_name')) ?></p>
+            <label for="google-email"><span data-t="google_email"><?= e($t('google_email')) ?></span> <span class="ai4ai-req" aria-hidden="true">*</span></label>
+            <input id="google-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="google-email-hint" value="<?= e((string) ($oldGoogle['email'] ?? '')) ?>">
             <p class="ai4ai-intake-hint" id="google-email-hint" data-t="google_hint"><?= e($t('google_hint')) ?></p>
-            <label class="google-declaration"><input id="google-citizen" aria-describedby="google-terms" name="citizen" value="yes" type="checkbox" required><span data-t="google_citizen"><?= e($t('google_citizen')) ?></span></label>
+            <p class="ai4ai-field-error" id="google-email-error" data-t="google_err_email" hidden><?= e($t('google_err_email')) ?></p>
+            <label class="google-declaration" for="google-citizen"><input id="google-citizen" aria-describedby="google-terms" name="citizen" value="yes" type="checkbox" required><span><span data-t="google_citizen"><?= e($t('google_citizen')) ?></span> <span class="ai4ai-req" aria-hidden="true">*</span></span></label>
+            <p class="ai4ai-field-error" id="google-citizen-error" data-t="google_err_citizen" hidden><?= e($t('google_err_citizen')) ?></p>
             <p id="google-terms" class="ai4ai-intake-note" data-t="google_terms"><?= e($t('google_terms')) ?></p>
             <p class="ai4ai-intake-note" data-t="google_privacy"><?= e($t('google_privacy')) ?></p>
             <button type="submit" data-t="google_submit"><?= e($t('google_submit')) ?></button>

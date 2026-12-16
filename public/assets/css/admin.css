@@ -210,6 +210,7 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 8px 15px;
   border-radius: var(--adm-radius-sm);
   border: 1px solid var(--adm-border);
@@ -321,11 +322,13 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 }
 
 .adm-field input[type="text"],
+.adm-field input[type="number"],
 .adm-field input[type="password"],
 .adm-field input[type="file"],
 .adm-field select,
 .adm-field textarea {
   width: 100%;
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--adm-border);
   border-radius: var(--adm-radius-sm);
@@ -422,6 +425,56 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 .adm-auth .adm-btn { width: 100%; justify-content: center; }
 
 .adm-auth__back { display: block; text-align: center; margin-top: 18px; font-size: .85rem; }
+
+/* ─── License dashboard & progress ─── */
+
+.adm-license-panel { margin-bottom: 28px; }
+.adm-stats--compact { margin-top: 16px; margin-bottom: 18px; }
+.adm-section-block { margin-top: 8px; }
+.adm-section-title { font-size: 1.1rem; margin-bottom: 14px; color: var(--adm-ink); }
+.adm-card h3 { font-size: 1.05rem; }
+
+.adm-progress-wrap { margin-top: 12px; }
+.adm-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: .84rem;
+  color: var(--adm-ink-2);
+  margin-bottom: 6px;
+}
+.adm-progress {
+  width: 100%;
+  height: 10px;
+  background: var(--adm-blue-pale);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--adm-border);
+}
+.adm-progress__bar {
+  height: 100%;
+  background: var(--adm-blue-mid);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.adm-inline-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.adm-field--inline {
+  margin-bottom: 0;
+  min-width: 210px;
+}
+.adm-empty-inline {
+  margin: 14px 0 0;
+  font-size: .9rem;
+  color: var(--adm-ink-3);
+}
 
 /* ─── Responsive ─── */
 

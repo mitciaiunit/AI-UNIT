@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS google_invitation_requests (
     citizenship_declared TINYINT UNSIGNED NOT NULL,
     declaration_version VARCHAR(24) NOT NULL,
     requested_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    batch_id CHAR(32) DEFAULT NULL,
+    batch_id VARCHAR(48) DEFAULT NULL,
+    batched_at TIMESTAMP NULL DEFAULT NULL,
     INDEX google_batch (batch_id, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -15,3 +16,11 @@ CREATE TABLE IF NOT EXISTS google_request_limits (
     attempts INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (window_id, client_hash)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS google_license_status (
+    id TINYINT UNSIGNED PRIMARY KEY,
+    license_pool INT UNSIGNED NOT NULL DEFAULT 500,
+    coursera_joined INT UNSIGNED DEFAULT NULL,
+    coursera_pending INT UNSIGNED DEFAULT NULL,
+    coursera_synced_at TIMESTAMP NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

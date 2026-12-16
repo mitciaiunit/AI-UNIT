@@ -15,6 +15,9 @@ $navItems = [
     'categories' => ['label' => 'Categories', 'path' => 'admin/categories'],
     'images' => ['label' => 'Gallery', 'path' => 'admin/images'],
 ];
+if (!empty($currentUser) && \App\Controllers\Admin\GoogleRequestsController::permitted($currentUser->username)) {
+    $navItems['google-requests'] = ['label' => 'Google Licenses', 'path' => 'admin/google-requests'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">

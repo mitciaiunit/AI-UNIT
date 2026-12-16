@@ -23,13 +23,9 @@
   "programs": {
     "foundation": {
       "name": "National AI Literacy Foundation",
-      "length": "5h 9m",
-      "courses": [
-        "Introduction to Artificial Intelligence",
-        "Artificial Intelligence and Machine Learning",
-        "AI Fundamentals",
-        "Azure AI Fundamentals: AI Principles"
-      ],
+      "length": "≈ 4 h",
+      "courses": [],
+      "course_count": 8,
       "url": "https://infyspringboard.eu.onwingspan.com/web/en/app/toc/lex_auth_014664171982290944954/overview",
       "blurb": {
         "en": "New to AI? Learn what it is, how it works and how to use it wisely.",
@@ -472,9 +468,9 @@
       "km": "Konekte lor Infosys Springboard ouswa kree enn kont gratis pou gagn akse bann kour."
     },
     "course_lang": {
-      "en": "",
-      "fr": "Les cours sur Infosys Springboard sont actuellement en anglais.",
-      "km": "Pou le moman, bann kour lor Infosys Springboard zot an angle."
+      "en": "All eight National Foundation AI courses are taught in Kreol Morisien. Each takes about 30 minutes. The other 11 Springboard pathways are taught in English.",
+      "fr": "Les huit cours du parcours National AI Literacy Foundation sont dispensés en créole mauricien. Comptez environ 30 minutes par cours. Les 11 autres parcours de Springboard sont en anglais.",
+      "km": "Toule wit kour dan National AI Literacy Foundation an Kreol Morisien. Sak kour pran apepre 30 minit. Bann kour dan 11 lezot parkour Springboard an angle."
     },
     "guide_title": {
       "en": "Video guide: How to create your free account",
@@ -630,6 +626,21 @@
       "en": "We could not save your request. Please try again later.",
       "fr": "Votre demande n’a pas pu être enregistrée. Veuillez réessayer plus tard.",
       "km": "Nou pa finn kapav anrezistre ou demann. Eseye ankor pli tar."
+    },
+    "google_err_name": {
+      "en": "Please enter your full name.",
+      "fr": "Veuillez indiquer votre nom complet.",
+      "km": "Silvouple met ou nom konple."
+    },
+    "google_err_email": {
+      "en": "Please enter a valid email address.",
+      "fr": "Veuillez indiquer une adresse e-mail valide.",
+      "km": "Silvouple met enn adres imel ki valid."
+    },
+    "google_err_citizen": {
+      "en": "Please confirm that you are a citizen of the Republic of Mauritius.",
+      "fr": "Veuillez confirmer votre citoyenneté mauricienne.",
+      "km": "Silvouple konfirme ki ou enn sitwayen Repiblik Moris."
     },
     "soon_tag": {
       "en": "Coming soon",

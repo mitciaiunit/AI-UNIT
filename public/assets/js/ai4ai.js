@@ -59,7 +59,8 @@
 
   function row(key, picked) {
     const p = C.programs[key];
-    const count = p.courses.length === 1 ? t('one_course') : t('n_courses', { n: p.courses.length });
+    const total = p.course_count ?? p.courses.length;
+    const count = total === 1 ? t('one_course') : t('n_courses', { n: total });
     return '<li class="ai4ai-row' + (picked ? ' is-picked' : '') + '">' +
       '<div><h4 lang="en">' + esc(p.name) + '</h4><p>' + esc(pick(p.blurb)) + '</p></div>' +
       '<p class="ai4ai-meta">' + esc(p.length) + ' · ' + esc(count) + ' · ' + esc(t('free')) + '</p>' +
@@ -204,5 +205,75 @@
   video.addEventListener('play', () => {
     if (!video.src && video.dataset.src) startGuide();
     else playBtn.hidden = true;
+  });
+})();
+
+// Google Career Certificates intake form: progressive inline validation so
+// missing or invalid fields show clear trilingual messages adjacent to each field.
+(() => {
+  const form = document.getElementById('google-request');
+  const nameInput = document.getElementById('google-name');
+  const emailInput = document.getElementById('google-email');
+  const citizenInput = document.getElementById('google-citizen');
+  if (!form || !nameInput || !emailInput || !citizenInput) return;
+
+  form.noValidate = true;
+
+  const fields = [
+    {
+      input: nameInput,
+      err: document.getElementById('google-name-error'),
+      baseDesc: '',
+      valid: () => nameInput.value.trim().length > 0 && nameInput.value.trim().length <= 160,
+    },
+    {
+      input: emailInput,
+      err: document.getElementById('google-email-error'),
+      baseDesc: 'google-email-hint',
+      valid: () => {
+        const v = emailInput.value.trim();
+        return v.length > 0 && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      },
+    },
+    {
+      input: citizenInput,
+      err: document.getElementById('google-citizen-error'),
+      baseDesc: 'google-terms',
+      valid: () => citizenInput.checked,
+    },
+  ];
+
+  function setError(item, show) {
+    if (!item.err) return;
+    item.err.hidden = !show;
+    if (show) {
+      item.input.setAttribute('aria-invalid', 'true');
+      const ids = [item.baseDesc, item.err.id].filter(Boolean).join(' ');
+      item.input.setAttribute('aria-describedby', ids);
+    } else {
+      item.input.removeAttribute('aria-invalid');
+      if (item.baseDesc) item.input.setAttribute('aria-describedby', item.baseDesc);
+      else item.input.removeAttribute('aria-describedby');
+    }
+  }
+
+  fields.forEach((item) => {
+    const evt = item.input.type === 'checkbox' ? 'change' : 'input';
+    item.input.addEventListener(evt, () => {
+      if (item.input.hasAttribute('aria-invalid') && item.valid()) setError(item, false);
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    let firstInvalid = null;
+    fields.forEach((item) => {
+      const ok = item.valid();
+      setError(item, !ok);
+      if (!ok && !firstInvalid) firstInvalid = item.input;
+    });
+    if (firstInvalid) {
+      event.preventDefault();
+      firstInvalid.focus();
+    }
   });
 })();
