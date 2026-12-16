@@ -170,16 +170,23 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
             <h3 lang="en">Google Career Certificates</h3>
           </header>
           <p data-t="google_intro"><?= e($t('google_intro')) ?></p>
-          <form id="google-request">
+          <?php $notice = $_SESSION['google_request_notice'] ?? null; unset($_SESSION['google_request_notice']); ?>
+          <?php if (is_string($notice) && isset($S[$notice])): ?>
+            <p role="status" data-t="<?= e($notice) ?>"><?= e($t($notice)) ?></p>
+          <?php endif; ?>
+          <form id="google-request" method="post" action="<?= e(url('ai4ai/google-request')) ?>">
+            <input type="hidden" name="csrf_token" value="<?= e(\App\Core\Csrf::token()) ?>">
+            <input type="hidden" id="google-lang" name="lang" value="<?= e($lang) ?>">
+            <span hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></span>
             <label for="google-name" data-t="google_name"><?= e($t('google_name')) ?></label>
-            <input id="google-name" type="text" autocomplete="name" required maxlength="160">
+            <input id="google-name" name="full_name" type="text" autocomplete="name" required maxlength="160">
             <label for="google-email" data-t="google_email"><?= e($t('google_email')) ?></label>
-            <input id="google-email" type="email" autocomplete="email" required maxlength="254" aria-describedby="google-email-hint">
+            <input id="google-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="google-email-hint">
             <p class="ai4ai-intake-hint" id="google-email-hint" data-t="google_hint"><?= e($t('google_hint')) ?></p>
-            <label class="google-declaration"><input id="google-citizen" type="checkbox" required><span data-t="google_citizen"><?= e($t('google_citizen')) ?></span></label>
-            <button type="button" id="google-review" hidden data-t="google_review"><?= e($t('google_review')) ?></button>
-            <p class="ai4ai-intake-note" data-t="google_preview"><?= e($t('google_preview')) ?></p>
-            <p id="google-status" role="status" hidden data-t="google_ready"><?= e($t('google_ready')) ?></p>
+            <label class="google-declaration"><input id="google-citizen" aria-describedby="google-terms" name="citizen" value="yes" type="checkbox" required><span data-t="google_citizen"><?= e($t('google_citizen')) ?></span></label>
+            <p id="google-terms" class="ai4ai-intake-note" data-t="google_terms"><?= e($t('google_terms')) ?></p>
+            <p class="ai4ai-intake-note" data-t="google_privacy"><?= e($t('google_privacy')) ?></p>
+            <button type="submit" data-t="google_submit"><?= e($t('google_submit')) ?></button>
           </form>
         </li>
       </ul>

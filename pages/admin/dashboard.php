@@ -45,3 +45,7 @@
     <p class="adm-table__sub">Upload, replace, reorder, hide and caption images shown on the public page.</p>
   </div>
 </section>
+
+<?php if (\App\Controllers\Admin\GoogleRequestsController::permitted($currentUser->username)): ?>
+<p><a class="adm-btn" href="<?= e(url('admin/google-requests')) ?>">Google invitation requests</a></p>
+<?php endif; ?>

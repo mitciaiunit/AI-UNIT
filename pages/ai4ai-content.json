@@ -596,20 +596,40 @@
       "fr": "Je confirme avoir la citoyenneté mauricienne.",
       "km": "Mo konfirme ki mo enn sitwayen Repiblik Moris."
     },
-    "google_review": {
-      "en": "Check my details",
-      "fr": "Vérifier mes coordonnées",
-      "km": "Verifie mo bann detay"
+    "google_submit": {
+      "en": "Request my invitation",
+      "fr": "Demander mon invitation",
+      "km": "Demann mo invitasion"
     },
-    "google_preview": {
-      "en": "Design preview only. Your details stay in this browser and no request is sent.",
-      "fr": "Aperçu du formulaire. Vos coordonnées restent dans ce navigateur et aucune demande n’est envoyée.",
-      "km": "Sa form-la pou previzializasion. Ou bann detay res dan sa navigater-la ek okenn demann pa ale."
+    "google_terms": {
+      "en": "The AI Unit may ask you to verify your citizenship. If your declaration is false, the Ministry reserves the right to withdraw your sponsored licence.",
+      "fr": "L’Unité IA peut vous demander de justifier votre citoyenneté. En cas de fausse déclaration, le ministère se réserve le droit de retirer votre licence financée.",
+      "km": "AI Unit kapav demann ou enn prev ki ou enn sitwayen Moris. Si ou deklarasion fos, minister-la rezerv drwa pou retir ou lisans finanse."
     },
-    "google_ready": {
-      "en": "Your details are ready. No invitation has been requested in this preview.",
-      "fr": "Vos coordonnées sont prêtes. Aucune invitation n’a été demandée dans cet aperçu.",
-      "km": "Ou bann detay pare. Okenn demann invitasion pa finn ale dan sa previzializasion-la."
+    "google_privacy": {
+      "en": "The AI Unit records your request and shares your name and email with Coursera if you are selected for an invitation.",
+      "fr": "L’Unité IA enregistre votre demande et transmet votre nom et votre adresse e-mail à Coursera si vous êtes retenu pour une invitation.",
+      "km": "AI Unit anrezistre ou demann. Si ou gagn enn invitasion, li partaz ou nom ek ou adres imel avek Coursera."
+    },
+    "google_received": {
+      "en": "Thank you. If a place is allocated to you, look for an invitation from Coursera in your email.",
+      "fr": "Merci. Si une place vous est attribuée, vous recevrez une invitation de Coursera par e-mail.",
+      "km": "Mersi. Si ou gagn enn plas, ou pou gagn enn invitasion Coursera par imel."
+    },
+    "google_invalid": {
+      "en": "Please check your name, email and declaration and submit the form again.",
+      "fr": "Vérifiez votre nom, votre adresse e-mail et votre déclaration, puis renvoyez le formulaire.",
+      "km": "Verifie ou nom, ou adres imel ek ou deklarasion, apre avoy form-la ankor."
+    },
+    "google_limited": {
+      "en": "Too many requests. Please try again in 15 minutes.",
+      "fr": "Trop de demandes. Réessayez dans 15 minutes.",
+      "km": "Ena tro boukou demann. Eseye ankor dan 15 minit."
+    },
+    "google_unavailable": {
+      "en": "We could not save your request. Please try again later.",
+      "fr": "Votre demande n’a pas pu être enregistrée. Veuillez réessayer plus tard.",
+      "km": "Nou pa finn kapav anrezistre ou demann. Eseye ankor pli tar."
     },
     "soon_tag": {
       "en": "Coming soon",

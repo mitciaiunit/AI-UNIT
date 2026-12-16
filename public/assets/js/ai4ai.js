@@ -95,6 +95,7 @@
     courseLang.textContent = t('course_lang');
     courseLang.hidden = !t('course_lang');
     switcher.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.getElementById('google-lang').value = lang;
     main.lang = HTML_LANG[lang];
     document.title = t('doc_title') + (main.dataset.titleSuffix || '');
   }
@@ -151,22 +152,7 @@
 })();
 
 
-(() => {
-  const form = document.getElementById('google-request');
-  if (!form) return;
-  const review = document.getElementById('google-review');
-  const status = document.getElementById('google-status');
-  function checkDetails(event) {
-    event.preventDefault();
-    const name = document.getElementById('google-name');
-    name.value = name.value.trim();
-    status.hidden = !form.reportValidity();
-  }
-  form.addEventListener('submit', checkDetails);
-  review.type = 'submit';
-  review.hidden = false;
-  form.addEventListener('input', () => { status.hidden = true; });
-})();
+
 
 // Hero background switch: dark (default) or light, kept per browser.
 (() => {
