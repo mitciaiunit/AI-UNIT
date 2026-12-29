@@ -41,6 +41,8 @@ final class GoogleRequestsController extends AdminController
      *   total: int,
      *   pending: int,
      *   assigned: int,
+     *   reviewHold: int,
+     *   blocked: int,
      *   remaining: int,
      *   usedPercent: int,
      *   courseraJoined: ?int,
@@ -53,14 +55,24 @@ final class GoogleRequestsController extends AdminController
         try {
             $db = Database::connection();
             $counts = $db->query(
-                'SELECT
+                "SELECT
                     COUNT(*) AS total,
-                    COALESCE(SUM(CASE WHEN batch_id IS NULL THEN 1 ELSE 0 END), 0) AS pending,
-                    COALESCE(SUM(CASE WHEN batch_id IS NOT NULL THEN 1 ELSE 0 END), 0) AS assigned
-                 FROM google_invitation_requests'
+                    COALESCE(SUM(CASE WHEN batch_id IS NULL OR batch_id = 'approved-queue' THEN 1 ELSE 0 END), 0) AS pending,
+                    COALESCE(SUM(CASE WHEN batch_id = 'review-hold' THEN 1 ELSE 0 END), 0) AS review_hold,
+                    COALESCE(SUM(CASE WHEN batch_id LIKE 'blocked%' OR batch_id LIKE 'revoked%' OR batch_id LIKE 'rejected%' THEN 1 ELSE 0 END), 0) AS blocked,
+                    COALESCE(SUM(CASE
+                        WHEN batch_id IS NOT NULL
+                         AND batch_id <> 'approved-queue'
+                         AND batch_id <> 'review-hold'
+                         AND batch_id NOT LIKE 'blocked%'
+                         AND batch_id NOT LIKE 'revoked%'
+                         AND batch_id NOT LIKE 'rejected%'
+                         AND batch_id NOT LIKE 'expired%'
+                        THEN 1 ELSE 0 END), 0) AS assigned
+                 FROM google_invitation_requests"
             )->fetch();
 
-            $defaultPool = max(1, (int) env('GOOGLE_LICENSE_POOL', 500));
+            $defaultPool = max(1, (int) env('GOOGLE_LICENSE_POOL', 5000));
             $pool = $defaultPool;
             $courseraJoined = null;
             $courseraPending = null;
@@ -78,11 +90,12 @@ final class GoogleRequestsController extends AdminController
                     $courseraSyncedAt = is_string($statusRow['coursera_synced_at'] ?? null) ? $statusRow['coursera_synced_at'] : null;
                 }
             } catch (\PDOException $ignored) {
-                // Status table optional; fallback pool applies.
             }
 
             $total = (int) ($counts['total'] ?? 0);
             $pending = (int) ($counts['pending'] ?? 0);
+            $reviewHold = (int) ($counts['review_hold'] ?? 0);
+            $blocked = (int) ($counts['blocked'] ?? 0);
             $assigned = (int) ($counts['assigned'] ?? 0);
             $utilized = $courseraJoined !== null ? $courseraJoined : $assigned;
             $remaining = max(0, $pool - $utilized);
@@ -93,6 +106,8 @@ final class GoogleRequestsController extends AdminController
                 'total' => $total,
                 'pending' => $pending,
                 'assigned' => $assigned,
+                'reviewHold' => $reviewHold,
+                'blocked' => $blocked,
                 'remaining' => $remaining,
                 'usedPercent' => $usedPercent,
                 'courseraJoined' => $courseraJoined,
@@ -138,8 +153,15 @@ final class GoogleRequestsController extends AdminController
         $db = Database::connection();
         $_SESSION['google_prepare_token'] ??= bin2hex(random_bytes(16));
 
+        $heldRequests = $db->query(
+            "SELECT id, full_name, email, requested_at
+             FROM google_invitation_requests
+             WHERE batch_id = 'review-hold'
+             ORDER BY id ASC"
+        )->fetchAll();
+
         $batches = $db->query(
-            'SELECT
+            "SELECT
                 batch_id,
                 COUNT(*) AS total,
                 MIN(id) AS first_id,
@@ -147,15 +169,16 @@ final class GoogleRequestsController extends AdminController
                 MAX(batched_at) AS batched_at
              FROM google_invitation_requests
              WHERE batch_id IS NOT NULL
+               AND (batch_id LIKE 'cf-%' OR batch_id LIKE 'api-%' OR batch_id LIKE 'csv-%')
              GROUP BY batch_id
-             ORDER BY last_id DESC'
+             ORDER BY last_id DESC"
         )->fetchAll();
 
         $recentRequests = $db->query(
             'SELECT id, full_name, email, requested_at, batch_id
              FROM google_invitation_requests
              ORDER BY id DESC
-             LIMIT 25'
+             LIMIT 30'
         )->fetchAll();
 
         $this->adminView('google-requests', [
@@ -163,9 +186,49 @@ final class GoogleRequestsController extends AdminController
             'section' => 'google-requests',
             'prepareToken' => $_SESSION['google_prepare_token'],
             'summary' => $summary,
+            'heldRequests' => $heldRequests,
             'batches' => $batches,
             'recentRequests' => $recentRequests,
         ]);
+    }
+
+    public function review(): void
+    {
+        if (!$this->allowed() || !$this->guardCsrf()) {
+            return;
+        }
+
+        $id = filter_input(INPUT_POST, 'request_id', FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1],
+        ]);
+        $decision = (string) ($_POST['decision'] ?? '');
+
+        if ($id === false || $id === null || !in_array($decision, ['approve', 'reject'], true)) {
+            $this->flash('error', 'Invalid review action.');
+            redirect(url('admin/google-requests'));
+
+            return;
+        }
+
+        $nextStatus = $decision === 'approve' ? 'approved-queue' : 'rejected-manual';
+        $stmt = Database::connection()->prepare(
+            "UPDATE google_invitation_requests
+             SET batch_id = ?, batched_at = CURRENT_TIMESTAMP
+             WHERE id = ? AND batch_id = 'review-hold'"
+        );
+        $stmt->execute([$nextStatus, $id]);
+
+        if ($stmt->rowCount() > 0) {
+            $label = sprintf('AI4AI-%06d', $id);
+            $this->flash(
+                'success',
+                $decision === 'approve'
+                    ? "Approved $label. It will be invited automatically on the next hourly Coursera sync."
+                    : "Rejected $label."
+            );
+        }
+
+        redirect(url('admin/google-requests'));
     }
 
     public function prepare(): void
@@ -195,11 +258,11 @@ final class GoogleRequestsController extends AdminController
 
         $batchId = 'csv-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(2));
         $stmt = Database::connection()->prepare(
-            'UPDATE google_invitation_requests
+            "UPDATE google_invitation_requests
              SET batch_id = ?, batched_at = CURRENT_TIMESTAMP
-             WHERE batch_id IS NULL
+             WHERE batch_id IS NULL OR batch_id = 'approved-queue'
              ORDER BY id
-             LIMIT ?'
+             LIMIT ?"
         );
         $stmt->bindValue(1, $batchId);
         $stmt->bindValue(2, $size, \PDO::PARAM_INT);
@@ -259,7 +322,7 @@ final class GoogleRequestsController extends AdminController
         }
 
         $batch = $_GET['batch'] ?? '';
-        if (!is_string($batch) || !preg_match('/^(?:[a-f0-9]{32}|(?:csv|api)-\d{8}-\d{6}(?:-[a-f0-9]{4})?)$/D', $batch)) {
+        if (!is_string($batch) || !preg_match('/^(?:[a-f0-9]{32}|(?:csv|api|cf)-\d{8}-\d{6}(?:-[a-f0-9]{4})?)$/D', $batch)) {
             $this->flash('error', 'Invalid batch identifier.');
             redirect(url('admin/google-requests'));
 
