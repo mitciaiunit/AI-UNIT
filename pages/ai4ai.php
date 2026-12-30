@@ -48,6 +48,18 @@ $row = static function (string $key, bool $picked) use ($P, $t, $pick, $newTab):
 <main class="ai4ai" id="main-content" tabindex="-1" lang="<?= e($htmlLang[$lang]) ?>"
       data-lang="<?= e($lang) ?>" data-default-lang="<?= e($defaultLang) ?>" data-group="<?= e($group) ?>"
       data-title-suffix="<?= e(' - ' . (string) config('site.full_name')) ?>">
+  <?php /* Infosys outage notice. Set "springboard_notice" to false in ai4ai-content.json to remove it. */ ?>
+  <?php if (!empty($ai4ai['springboard_notice'])): ?>
+  <section class="ai4ai-outage" aria-labelledby="ai4ai-outage-title">
+    <div class="container ai4ai-outage-inner">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+      <div>
+        <p class="ai4ai-outage-title" id="ai4ai-outage-title" data-t="outage_title"><?= e($t('outage_title')) ?></p>
+        <p class="ai4ai-outage-body" data-t="outage_body"><?= e($t('outage_body')) ?></p>
+      </div>
+    </div>
+  </section>
+  <?php endif; ?>
   <section class="ai4ai-intro" aria-labelledby="ai4ai-title">
     <div class="container ai4ai-hero">
       <div class="ai4ai-stage">
