@@ -30,6 +30,13 @@
 .ai4ai :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .ai4ai-out { width: .85em; height: .85em; flex: none; }
 
+/* ---------- Infosys outage notice (switch: springboard_notice in the JSON) ---------- */
+.ai4ai-outage { background: var(--amber-light); color: var(--ink); border-bottom: 3px solid var(--amber); padding-block: 1rem; }
+.ai4ai-outage-inner { display: flex; align-items: flex-start; gap: .85rem; }
+.ai4ai-outage svg { flex: none; margin-top: .1rem; color: var(--amber); }
+.ai4ai-outage-title { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+.ai4ai-outage-body { margin-top: .2rem; max-width: 75ch; font-size: 1rem; line-height: 1.55; }
+
 /* ---------- Hero: the nine-path cube (assets/js/ai4ai-hero.js) ---------- */
 .ai4ai-intro {
   position: relative; isolation: isolate; overflow: hidden;

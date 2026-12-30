@@ -6,6 +6,7 @@
     "fr"
   ],
   "default_language": "km",
+  "springboard_notice": true,
   "order": [
     "foundation",
     "everyday",
@@ -461,6 +462,16 @@
       "en": "Explore all courses",
       "fr": "Découvrir tous les cours",
       "km": "Dekouver tou bann kour"
+    },
+    "outage_title": {
+      "en": "Infosys Springboard is temporarily unavailable",
+      "fr": "Infosys Springboard est temporairement indisponible",
+      "km": "Infosys Springboard pa disponib pou le moman"
+    },
+    "outage_body": {
+      "en": "The platform is operated by Infosys, which is aware of the issue and is looking into it. Its courses cannot be accessed at the moment. Please try again later.",
+      "fr": "La plateforme est gérée par Infosys, qui est au courant du problème et l'examine actuellement. Ses cours sont inaccessibles pour le moment. Veuillez réessayer plus tard.",
+      "km": "Se Infosys ki zer sa platform la. Zot okouran problem la ek zot pe get sa. Bann kour pa aksesib pou le moman. Silvouple reesey pli tar."
     },
     "signin": {
       "en": "Sign in to Infosys Springboard or create a free account to access your courses.",
